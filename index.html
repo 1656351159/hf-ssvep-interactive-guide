@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"><title>高频 SSVEP 论文精读与术语全解</title>
+<style>
+:root{--bg:#F9F7F2;--t:#0F5C73;--ink:#1E293B;--gold:#C57B1A;--g:#2A7B5F;--line:#dce3e1;--dim:#516875;--rail:clamp(215px,18vw,265px)}
+*{box-sizing:border-box}html{scroll-padding-top:88px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.85 'Microsoft YaHei UI','PingFang SC',sans-serif;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;accent-color:var(--t);max-width:100%}a{color:var(--t);text-underline-offset:4px}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button,input:not([type=range],[type=radio],[type=checkbox]),select{border:1px solid #cddad9;background:white;padding:6px 13px;border-radius:9px;line-height:1.65}button:hover,select:hover,summary:hover{border-color:var(--t);color:var(--t);background:#eef6f5}button.active,.primary,.primary:hover{background:var(--t);color:white;border-color:var(--t)}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:31px 18px;background:#f0f1eb;border-right:1px solid #dbe1da;display:flex;flex-direction:column;overflow:auto;z-index:5}.brand,.row,header,.spread,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-size:19px;letter-spacing:1px;color:var(--t);font-weight:bold;margin:0 6px 36px;gap:9px}.brand svg{width:35px}.kicker,small,.note,figcaption{font-size:14px;color:var(--dim);line-height:1.75}.kicker{font-weight:bold;font-size:13px;color:var(--t);letter-spacing:2px}aside .kicker{margin-left:14px}nav{margin:12px 0 32px;display:grid;gap:5px}nav a{color:#415763;text-decoration:none;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:10px;font-size:15px}nav a b{font:14px Consolas,monospace;opacity:.8}nav a:hover{background:white}nav a.here{color:white;background:var(--t);font-weight:bold}.safe{margin:auto 9px 0;font-size:13px;color:var(--dim);border-top:1px solid #cad6d3;padding-top:16px}.safe b{color:var(--g)}
+header,main{margin-left:var(--rail)}header{position:sticky;top:0;z-index:4;height:70px;background:rgba(249,247,242,.98);border-bottom:1px solid var(--line);padding:0 4%;justify-content:space-between;font-size:14px;color:var(--dim);flex-wrap:nowrap}#meter{height:3px;background:var(--gold);position:absolute;bottom:-1px;left:0}.search{position:relative;width:min(330px,46%)}#quick,#query{width:100%;padding-left:36px;background:white;border-radius:24px}.lens{position:absolute;left:14px;top:13px;border:2px solid var(--t);width:12px;height:12px;border-radius:50%}.lens:after{content:'';position:absolute;top:9px;left:7px;transform:rotate(45deg);width:7px;border-bottom:2px solid var(--t)}#hits{position:absolute;right:0;top:46px;width:min(420px,85vw);background:white;padding:9px;box-shadow:0 14px 48px #142a3926;border-radius:14px}#hits button{display:block;text-align:left;width:100%;border:0}#menu,[hidden]{display:none!important}
+main{padding:0 clamp(24px,4vw,78px) 80px}section{max-width:1080px;margin:auto;padding:50px 0 26px;border-bottom:1px solid #cedbd7}#c0{padding-top:33px}h1,h2,h3,h4,p,figure{margin:0}p+p,p+.row,.row+p{margin-top:13px}h1,h2{font-family:'STZhongsong','Songti SC','SimSun',serif;line-height:1.32;color:#113f50}h1{font-size:clamp(34px,3.2vw,51px);letter-spacing:-.6px;margin:14px 0 18px}h2{font-size:clamp(27px,2.4vw,38px);margin:9px 0 19px}h3{font-size:21px;line-height:1.5;margin:28px 0 10px;color:#143f4f}h4{font-size:17px;color:var(--t);margin-bottom:6px}.hero{display:grid;grid-template-columns:1.37fr 1fr;gap:24px;align-items:center}.hero p{font-size:17px}.hero svg{width:100%;display:block}.hero figure{background:linear-gradient(120deg,#e4edea,#f0f0e6);border:1px solid #d6e2db;border-radius:25px;padding:12px}.hero figcaption{text-align:center;font-size:13px}
+.card,details,.entry,fieldset{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(17px,2vw,29px);margin:20px 0;box-shadow:0 4px 12px #193a4704;min-width:0}.card h3:first-child,.card .kicker+h3{margin-top:3px}.lab{border-top:3px solid var(--t)}.pill{display:inline-block;padding:2px 10px;border-radius:6px;background:#e2f0f6;color:#09546c;font-size:13px;font-weight:bold;white-space:nowrap}.local{background:#e2f3e9;color:#1a6049}.unknown{background:#fcf0d8;color:#89500c}.source{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px 16px;font-size:14px;margin:20px 0}.source .pill{text-align:center}.term{display:inline;color:#0d586e;font:inherit;line-height:1.48;background:#eaf3f3;border:0;border-radius:6px;padding:0 5px;vertical-align:baseline;box-shadow:inset 0 -1px #a2c7c8}.term:hover{color:white;background:var(--t)}.call,.math{padding:16px 20px;border-radius:4px 12px 12px 4px;border-left:4px solid var(--gold);background:#fbefda;margin:18px 0}.math{border-color:var(--t);background:#e6efef;color:#154c5d;font:17px/1.9 Cambria,Consolas,'Microsoft YaHei',sans-serif}.math small{display:block}code,.num,output{font-family:Consolas,'Microsoft YaHei',monospace;color:var(--t);font-weight:600}.spread{justify-content:space-between}.two,.three,.dict,.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two>*{min-width:0}.three>div,.pad{padding:16px;border-radius:12px;background:#f1f5f3}.entry{margin:0;padding:20px;font-size:15px}.entry h3{margin:0;font-size:19px}.english{font:italic 16px/1.45 Georgia,serif;color:#476470;margin:6px 0 16px}.entry b,dialog b{color:var(--g)}.entry p{margin-top:9px}.entry footer,dialog footer{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:14px;color:var(--dim)}dialog{border:0;border-radius:22px;padding:28px;max-width:min(500px,93vw);color:var(--ink);margin:auto 3% auto auto;box-shadow:0 22px 70px #062c3a33}dialog::backdrop{background:#0c28384d}dialog h2{margin:13px 0 6px}summary{color:var(--t);font-weight:bold}details{padding:14px 20px}details[open]>summary{margin-bottom:14px}svg{display:block;width:100%}svg text{font-family:'Microsoft YaHei',sans-serif}svg [role=button]{cursor:pointer}svg [role=button]:hover rect,svg [role=button]:hover circle{stroke:var(--gold);stroke-width:3}canvas{width:100%;display:block;margin:13px 0;height:225px}#delayPlot{height:155px}.controls{margin:15px 0;gap:12px;font-size:15px}.controls label{display:flex;gap:6px;align-items:center}input[type=range]{flex:1;min-width:110px}#bits{display:flex;gap:4px}#bits button{padding:5px 10px;font:bold 16px/1.6 Consolas,monospace}.keygrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:18px 0}.keygrid button{padding:7px 0;font-size:18px;font-weight:bold;line-height:1.35}.keygrid span{display:block;font:13px/1.6 Consolas,monospace}.keygrid .near{box-shadow:inset 0 0 0 2px var(--g);color:var(--g)}.keygrid .close{background:#ffedcf;color:#824809}.keygrid .active{background:var(--t);color:white;box-shadow:inset 0 0 0 2px #65b797}.green{color:var(--g)}.amber{color:#935508}.data{font-size:clamp(22px,2.25vw,33px);color:var(--t);font-weight:bold;line-height:1.4}.waveLegend{font-size:14px;color:var(--t)}.window{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:5px auto}.window span{background:#edf2f1;text-align:center;border-radius:6px;font:17px/2 Consolas;color:#657e80}.window span.lit{background:var(--t);color:white}.bars{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:22px 0 10px}.bar{text-align:center;color:var(--dim);font:13px/1.7 Consolas,monospace;align-self:end}.bar i{display:block;background:#80abb1;border-radius:4px 4px 0 0}.bar.hot i{background:var(--gold)}.hot{color:#814700;font-weight:bold}.mix{height:12px;background:#e9b466;overflow:hidden;border-radius:18px;margin:12px 0}.mix div{background:var(--t);height:100%}table{border-spacing:0;width:100%;margin:16px 0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;line-height:1.65}td,th{padding:11px 13px;vertical-align:top;text-align:left}th{background:#e5eeec;color:var(--t)}td{border-top:1px solid var(--line)}tr:nth-child(2n+1) td{background:#fdfcf9}.comp td:first-child{width:16%}.comp td:nth-child(2){width:36%}.steps{list-style:none;padding:0;counter-reset:step}.steps li{position:relative;padding:0 0 25px 50px}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;font:bold 16px/34px Consolas;background:var(--t);color:white;border-radius:50%;width:34px;text-align:center}.steps li:not(:last-child):after{position:absolute;content:'';background:#c9ddda;width:1px;left:17px;top:38px;bottom:4px}.steps details{margin-bottom:0}.maps{gap:9px}.maps div{background:white;padding:13px 16px;border:1px solid var(--line);border-radius:10px}.maps small{display:block;margin-top:5px}.tags{gap:7px;margin:13px 0}.tags button{font-size:14px}#query{padding-left:15px;border-radius:10px}.dict{align-items:stretch;margin:16px 0}.pager{justify-content:center}fieldset label{display:block;padding:8px 12px;margin:6px 0;background:#f3f6f4;border-radius:8px;cursor:pointer}fieldset label:has(input:checked){background:#deeeed;color:var(--t)}fieldset p{margin-top:12px}#itrInputs input{display:block;width:100%}#itrInputs label{font-size:14px;color:var(--dim)}.nowrap{white-space:nowrap}
+@media(max-width:1130px){.hero{grid-template-columns:1.3fr 1fr;gap:14px}.hero p{font-size:16px}.brand{font-size:17px}aside{padding:24px 12px}.bar{font-size:12px}.keygrid span{font-size:12px}main{padding-inline:3%}}
+@media(max-width:940px){aside{display:none;width:245px;top:64px}aside.show{display:flex}header,main{margin:0}#menu{display:block!important}.brand{display:none}header{height:64px}.crumb{display:none}.search{width:60%}}
+@media(max-width:720px){.hero,.two,.dict,.maps,.three{grid-template-columns:1fr}main{padding:0 15px 70px}.hero figure{max-width:410px;margin:auto}.source{gap:10px}.keygrid{gap:3px}.keygrid span{display:none}.bars{grid-template-columns:repeat(8,1fr)}.bar{font-size:11px}#itrInputs{grid-template-columns:repeat(3,1fr);gap:5px}#itrInputs input{padding:6px}td,th{padding:7px 4px;font-size:13px}#flow{max-width:360px;margin:auto}.spread h3{font-size:18px}.card{padding:14px}.pill{font-size:12px;padding:3px 7px}dialog{margin:auto auto 8px}.math{font-size:15px;padding:12px}.steps li{padding-left:37px}.steps li:before{width:28px;line-height:28px}.steps li:after{left:14px!important}h1{font-size:32px}#pct{font-size:12px}}
+</style></head>
+<body>
+<aside><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#0f5c73" rx="12"/><path d="M5 21H11L15 10L20 31L25 15L29 21H35" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/><circle cx="31" cy="9" r="3" fill="#ffc674"/></svg>脑机接口 · 精读</div><div class="kicker">阅读目录</div><nav></nav><div class="safe"><a href="#sources" style="display:grid;justify-items:start;gap:6px;margin-bottom:20px;text-decoration:none"><span class="pill">论文已核对</span><span class="pill local">本地实现</span><span class="pill unknown">未公开/待核对</span></a><b>●　完全离线</b><br>只画静态曲线，无频闪刺激<br>点青色词条随时查解释</div></aside>
+<header><button id="menu" aria-label="打开目录">☰</button><span class="crumb">高频 SSVEP　 /　 <b id="now">论文导读</b></span><div class="search"><span class="lens"></span><input id="quick" type="search" placeholder="搜名词、符号或文件　 /" aria-label="快捷搜名词" autocomplete="off"><div id="hits" hidden></div></div><span id="pct">0%</span><div id="meter"></div></header>
+<main><section id="c0">
+<div class="hero"><div><div class="kicker">第 0 章　·　30 秒看懂整篇论文</div><h1>都在闪 40 Hz，<br>怎么知道你看的是 A？</h1>
+<p>用过传统低频脑机打字的人都知道，十来赫兹的方块在眼前明暗狂闪，盯上五分钟眼睛就又酸又累。把闪烁频率推高到 40 Hz 以后，屏幕在肉眼里会安静下来，几乎像静止一样柔和；可新麻烦紧跟着来了，当 40 个字符全都踩着同一个 40 Hz 节拍，电脑单靠数“每秒闪几次”已经分不清你在看谁。</p>
+<p>这篇论文的解法很像 40 盏安静的<button class="term" data-term="摩斯电码">摩斯电码</button>灯。每盏灯虽然都按每秒 40 拍的节奏呼吸，却各自藏着一句独一无二的六位口令。你盯着 A 看完 1.2 秒，后脑头皮的脑电波里就会印下这句节奏；电脑随后做两遍听写，一遍听 6 位整句，一遍拆成三段 4 位短语分别打分，再把两份成绩按比例合起来，谁最像就输出谁。</p></div>
+<figure><svg id="cover" viewBox="0 0 380 226" role="img" aria-label="字符 A 的六位码与三段重叠短码"></svg><figcaption>本地字符 A（000001）　·　一次刺激 1.2 秒，拆成三段重叠短码</figcaption></figure></div>
+<div class="card"><div class="spread"><b>从屏幕到选字</b><small>点图中任一环节，直接跳到对应章节并弹出词条卡</small></div><svg id="flow" aria-label="可交互的解码流程图"></svg>
+<p>这套 <button class="term" data-term="BCI">BCI</button> 通过头皮 <button class="term" data-term="EEG">EEG</button> 捕捉人眼注视周期闪烁时引发的 <button class="term" data-term="SSVEP">SSVEP</button> 响应。既然大家在 <button class="term" data-term="HF-SSVEP">HF-SSVEP</button> 里都跑在 40 Hz，字符之间的身份差别就改写进了<button class="term" data-term="相位">相位</button>顺序里。你可以想象两个人在同一速率下荡秋千，一个朝前荡的瞬间另一个正好往后荡；只数每秒摆几下完全一样，把每一拍的朝向记下来就能一眼认出谁是谁。</p></div>
+<div class="call"><b>先分清 <button class="term" data-term="LSTD">LSTD</button> 和 <button class="term" data-term="LSTM">LSTM</button></b>　缩写只差一个字母，干的活完全不同。LSTD 里的“长”和“短”指观察脑电的时间窗口长度，<button class="term" data-term="LTD">LTD</button> 看完整的 6 位长码，<button class="term" data-term="STD">STD</button> 看三段 4 位短码，最后把两路相关分数做<button class="term" data-term="融合">线性融合</button>。整套核心算法依靠空间滤波和模板匹配，不涉及<button class="term" data-term="深度学习">深度学习</button>里的循环记忆门。<a href="#c3">直接去看一次完整打分 ↘</a></div>
+<div class="source" id="sources"><span class="pill">论文已核对</span><div>基于 <button class="term" data-term="PAPER.md">PAPER.md</button> 对 14 页 <button class="term" data-term="IEEE">IEEE</button> 作者稿的逐节核对记录。原 <button class="term" data-term="PDF">PDF</button> 当前未留在本目录，本页严格按核对记录讲解，凡用本地写法展开的公式都会单独标明。</div>
+<span class="pill local">本地实现</span><div>对应你电脑上的独立版 <button class="term" data-term="BCI_HF160">BCI_HF160</button> 与工作台融合版 <button class="term" data-term="hf160_lab">hf160_lab</button>。本页所有交互码表、逐帧亮度和算例都直接取自真实代码。</div>
+<span class="pill unknown">未公开/待核对</span><div>包括补充表 <button class="term" data-term="Table">Table S.I</button> 的作者原码表、补充材料里的邻居数/增广次数/判别投影维数/滤波阶数、式 8 至 15 的跨被试迁移细则，以及作者的真实人体原始数据。</div></div>
+<details open><summary>论文名片　·　作者、期刊与核对线索</summary><p lang="en"><i>40 Hz SSVEP-BCI with Code Words Encoding, Long-Short-Term Decoding, and Cross-Subject Transfer Learning for Minimal Calibration</i></p>
+<p>把长题名拆成三步就能记住全文骨架。第一步用 40 Hz <button class="term" data-term="CW">码字</button>给同频目标编身份证，第二步用长短两路联合解码稳住识别率，第三步探讨怎样借<button class="term" data-term="迁移">跨被试迁移</button>把新用户的<button class="term" data-term="校准">校准</button>成本压到最低。</p>
+<p><button class="term" data-term="团队">天津大学脑机接口团队</button>　<button class="term" data-term="Qiaoyi Wu">Qiaoyi Wu</button>（<button class="term" data-term="GitHub">BrynhildrW</button>）、<button class="term" data-term="Haiqing Yu">Haiqing Yu</button>、<button class="term" data-term="Yongzhi Huang">Yongzhi Huang</button>、<button class="term" data-term="Tzyy-Ping Jung">Tzyy-Ping Jung</button>（钟子平）、<button class="term" data-term="Minpeng Xu">Minpeng Xu</button>（许敏鹏）、<button class="term" data-term="Dong Ming">Dong Ming</button>（明东）</p>
+<p><button class="term" data-term="JBHI">JBHI</button> · IEEE Journal of Biomedical and Health Informatics，2026　<button class="term" data-term="DOI">DOI</button> <code>10.1109/JBHI.2026.3757399</code></p>
+<small>原稿 <button class="term" data-term="SHA-256">SHA-256</button>　a6c8e029269f0e4d1700cdd002c4f639599ab125b0d6e4f635e41fa84176c8ad<br>以下仅留检索地址方便查源，离线阅读无需联网。<button class="term" data-term="GitHub">GitHub</button> <button class="term" data-term="作者仓库">作者仓库</button>在核对记录中仍标记为 Coming soon（即将发布）。<br>https://github.com/BrynhildrW/CodeWords-LSTD<br><button class="term" data-term="TRCA">TRCA</button> <button class="term" data-term="笔记">笔记</button>　https://github.com/BrynhildrW/SSVEP_algorithms</small></details>
+</section>
+<section id="c1"><div class="kicker">第 1 章　 /　 式 1–2 · 图 1</div><h2>把一盏灯的节拍写成六位码</h2>
+<p><span class="pill">论文已核对</span>　传统低频系统靠“每个按键分一个不同频率”认字，可到了 40 Hz 附近，好用的高频带宽很窄，硬拆出 40 个不同频率既拥挤又容易互相串扰。作者换了个思路，让全部 40 个目标共用同一条 40 Hz <button class="term" data-term="载波">载波</button>，把 1.2 秒的刺激均分成 6 个小节。每转完一圈正弦叫一个<button class="term" data-term="周期">周期</button>，每秒走 40 圈就是 40 <button class="term" data-term="Hz">Hz</button>，因此每个占 200 <button class="term" data-term="ms">ms</button> 的<button class="term" data-term="Chip">码元</button>刚好装下 8 个完整周期，六段连起来正好 48 圈。</p>
+<p>既然六段一样长，字符靠什么区分？答案藏在每一小节的起步方向里。当前<button class="term" data-term="bit">比特</button>为 0 时，亮度正弦从中灰线先往上亮；比特为 1 时，整段波形直接上下翻个个儿，相当于相位平移半圈也就是 <button class="term" data-term="π">π</button> 弧度。通信里管这种“用 0 和 π 两种相位写 0/1”的做法叫 <button class="term" data-term="BPSK">BPSK</button>。这种靠时间顺序编码身份的想法和 <button class="term" data-term="c-VEP">c-VEP</button> 很亲近，差别在于这套<button class="term" data-term="范式">范式</button>全程咬住 40 Hz 单一载波，把视觉闪烁感压到更轻。</p>
+<div class="card lab" id="lab1"><div class="kicker">实验台 01　·　静态波形</div><h3>亲手把 A 的最后一位翻过来</h3><p class="note">先盯着第六段（1000–1200 ms）的起笔方向，再取消勾选“高斯包络”对比接缝处的尖角。这里切换字符会联动下方的码表和第 3 章拆码图。</p>
+<div class="row controls"><label>字符 <select id="symbol"></select></label><div id="bits"></div><label>刷新率 <select id="rate"><option>240</option><option>160</option><option>320</option><option>100</option></select> Hz</label><label><input type="checkbox" id="gauss" checked>高斯包络</label><button id="restore">还原</button></div>
+<div id="waveInfo" class="spread"></div><canvas id="wave" aria-label="亮度随时间变化与六段相位"></canvas><div class="spread waveLegend"><span>● 实心点为逐帧<button class="term" data-term="灰度">灰度</button>　<span class="amber">┄ 另一种包络作对照</span></span><span id="readframe"></span></div><label class="row controls">逐帧查看 <input type="range" id="frame" min="0" value="0" aria-label="查看帧号"></label><small id="frameInfo"></small></div>
+<h3>屏幕上每个点是怎么算出来的？</h3>
+<p>如果把两段满幅正弦硬拼在一起，即便交界点刚好回到中灰，下一段一旦翻相，亮度变化斜率还是会猛地折返，就像把两段响亮的录音生生剪接，接缝处容易听出“咔哒”一声，放到屏幕里就变成每 200 ms 跳一下的讨厌顿挫。给每个码元乘上钟形的<button class="term" data-term="Gaussian">高斯包络窗</button>后，波的<button class="term" data-term="幅值">振幅</button>在两头自然收小、在中间饱满展开，相邻两段的衔接就柔和得多。上面提供“关窗”开关，纯粹方便你肉眼对比接缝差异。</p>
+<div class="math">C = R / 5　　z = (k − (C − 1)/2) × 240 / R / 20<br>g = 50 / (√(2π) × 20) × exp(−z²/2)<br>L = round{127.5 × [1 + (1 − 2b) × g × sin(2π × 40 × k / R)]}</div>
+<p>把式子里的字母挨个认清，公式就不再吓人。<button class="term" data-term="R">R</button> 是屏幕每秒刷新的<button class="term" data-term="帧">帧</button>数，因为一个码元占 0.2 秒（五分之一秒），所以 <button class="term" data-term="k">C 和 k</button> 分别代表单段总帧数和从 0 数起的当前帧号。<button class="term" data-term="z">z</button> 把当前帧离码元中点的距离换算成 240 Hz 下的标准刻度，<button class="term" data-term="γ">γ</button> = 50 控制包络整体高矮，<button class="term" data-term="σ">σ</button> = 20 是 240 Hz 下按帧计的钟形宽度。<button class="term" data-term="g">g 和 L</button> 分别是算出的包络系数和最终屏幕灰度，比特 <button class="term" data-term="b">b</button> 通过 (1 − 2b) 把 0 变成 +1、把 1 变成 −1。<button class="term" data-term="sin">sin 和 exp</button> 分别算正弦波与指数衰减，√ 是开平方，<button class="term" data-term="round">round</button> 负责取整到 0–255 像素值，比如第 0 帧正弦恰好为 0，127.5 就四舍五入落到 128。</p>
+<p><span class="pill local">本地实现</span>　这里藏着一个核对论文时踩过的排版细节。作者稿式 1 印出来的写法里能读到 <button class="term" data-term="N">N</button>−R×T<sub>c</sub>（其中 <button class="term" data-term="Tc">T<sub>c</sub></button> 表示码元时长），如果 N 是从 0 起的段内帧号，直接套进去会让高斯峰偏到码元最末尾，跟正文“平滑两端”的要求打架。所以本地 <button class="term" data-term="protocol.py">protocol.py</button> 的 <button class="term" data-term="frames_for">frames_for</button> 明确把窗中心定在对称中点 (C−1)/2，并注明目前尚未拿到原作者逐帧亮度序列来做逐点核验。</p>
+<div class="card lab" id="lab2"><div class="kicker">实验台 02　·　5 × 8 码表</div><h3>哪两个字符最像？哪几个坐得最近？</h3><div class="row note"><span>青底　当前字符</span><span class="amber">琥珀底　码字只差一位</span><span class="green">绿框　屏幕空间五邻域（含自己）</span></div><div id="grid" class="keygrid"></div><div class="pad" id="gridInfo"></div><div class="row controls"><a href="#lab1">回头看这个码的波形 ↑</a><a href="#lab4">往下看它的三段短码 ↓</a></div>
+<small>点任意格子切换字符，数据直接来自 <button class="term" data-term="codewords.csv">codewords.csv</button>。上方波形器里手动改某一位只作演示，不会污染这里的正式码表。</small></div>
+<p>这张 5 × 8 键盘里藏着两种完全不同的“邻居”，看混了后面读代码就会迷路。第一种按编码算，把两个 <button class="term" data-term="CW">CW</button> 上下对齐，数出有几位不一样就是它们的<button class="term" data-term="Hamming">汉明距离</button>，距离越近越容易认串。第二种按屏幕上的物理座位算，<button class="term" data-term="lstd.py">lstd.py</button> 里的 <button class="term" data-term="_nearby">_nearby</button> 用“行差平方加列差平方”把所有格子从近到远排个队（同距按原顺序），挑出前五个当作空间邻域。因为 A 自己就占掉 1 个名额，它的五邻域就是 A、F、B、G、K。你可以试着点一下中间的 M，立刻能看出“长得像的码字”和“坐得近的按键”完全是两拨人。</p>
+<h3>48 对近邻为什么已经碰到了数学地板？</h3>
+<p>把六位二进制想象成屋里排成一排的 6 个电灯开关，每个开关有开、关两种状态，合起来正好 2⁶ = 64 种组合。凡是只拨动 1 个开关就能互变的两种组合，就在它们之间拉一根线，这样织出来的网络叫<button class="term" data-term="6D">六维超立方体</button>。每个点连着 6 根线，把 64 个点的连线全加起来会把每根线两头各数一遍，所以总边数是 64 × 6 ÷ 2 = 192 条。</p>
+<p>现在我们要从 64 个码里挑 40 个做字符，等于删掉 24 个不要的码。每删掉一个点，最多顺手剪断它身上连着的 6 条边，就算这 24 个点聪明到彼此互不相连、一条边都不重复剪，最多也就剪掉 24 × 6 = 144 条边，图里至少还会剩下 <b>192 − 144 = 48</b> 对汉明距离为 1 的近邻。你本地这套<button class="term" data-term="Codebook">码表</button>正好打到了 48 对的理论下界。顺便记住一点，码表下界只保证了编码层面的最坏撞脸对数最少，至于真人脑电里到底能跑多准，还得靠真实实验说话。</p>
+<details><summary>顺着代码看一遍　·　本地 40 个码是怎么挑出来的？</summary>打开 <button class="term" data-term="codes">codes</button> 就能看到巧思。先把 64 个码里“1 的个数为奇数”的 32 个全部留下（它们彼此至少差 2 位，互相之间一条 1 距离边都没有），再从剩下 32 个“偶数个 1”的候选里对称挑出 4 对共 8 个，让相邻位翻转次数尽量均衡，最后按最大最小距离贪心排布并分块打乱。因为被删掉的 24 个码全都是“偶数个 1”，两两之间绝不相邻，每删一个都实打实砍掉 6 条边，刚好留下 48 对，且 6 列里每一列都恰好各有 20 个 1。跑一下 <button class="term" data-term="audit">audit</button> 就能亲自复算。</details>
+<div class="three"><div><h4>01　<button class="term" data-term="Cue">Cue</button></h4>黄三角亮起，先告诉眼睛该盯哪一格。论文给 0.5 秒，本地为了在 40 格里从容找字，默认放宽到 1.5 秒。</div><div><h4>02　<button class="term" data-term="Stimulus">Stimulus</button></h4>所有字符同时开始各自 6 段的 40 Hz 相位调制，一共持续 1.2 秒。</div><div><h4>03　<button class="term" data-term="Feedback">Feedback</button></h4>仅在指定测试里多出 0.5 秒，用红框圈出模型猜中的字符。</div></div></section>
+<section id="c2"><div class="kicker">第 2 章　 /　 第 3、5、6 页</div><h2>九支话筒，怎样对准同一个起点？</h2>
+<p>处理视觉信号的初级皮层长在后脑勺深处，也就是枕叶附近。你可以把脑电帽想成在合唱台周围摆开九支<button class="term" data-term="电极">电极</button>话筒，同一段 40 Hz 视觉响应传到不同头皮位置时，强弱和角度各不一样，而眨眼、肌肉抽动这些干扰在各处又往往长得雷同。同时录下顶枕区这九条<button class="term" data-term="导联">导联</button>，后面的空间滤波算法才有“对比各支话筒、把干扰消掉”的原料。</p>
+<div class="card lab" id="lab3"><div class="kicker">实验台 03　·　俯视头皮示意</div><h3>点一枚电极，看懂它名字里的坐标</h3>
+<div class="two" style="align-items:center"><svg id="head" viewBox="0 0 420 390" aria-label="鼻尖朝上，左侧是被试左侧"></svg><div><p><button class="term" data-term="10-10">国际 10-10 系统</button>把头皮命名做成了直观坐标。字母指脑区，P 在顶叶，O 在枕叶，PO 夹在顶枕之间；后缀数字按“左奇右偶”排开，越靠外侧数字越大，字母 z 代表正中线（zero）。</p><div class="math" id="electrode"></div><div id="elecList" class="row"></div><small>图中位置仅作阅读示意，不能当帽距量尺；程序内部把小写 z 统一写成大写 Z。</small></div></div></div>
+<p><span class="pill">论文已核对</span>　作者实验用 <button class="term" data-term="Neuroscan">Neuroscan</button> 放大器，硬件频带设在 <button class="term" data-term="DC">DC</button> 到 200 Hz，开启 50 Hz <button class="term" data-term="Notch">陷波</button>并把电极<button class="term" data-term="阻抗">阻抗</button>压到 10 kΩ 以下。<span class="pill local">本地实现</span>　你实验室用的是 <button class="term" data-term="eego">eego</button> 九通道数据流，软件层不替你改放大器硬件设置，上机前要按 <button class="term" data-term="LAB.md">LAB.md</button> 手动核对参考电极和导联顺序。</p>
+<h3 id="filtering">先把试次切干净，再过 35–45 Hz 筛子</h3>
+<p>屏幕上完整走完一次“提示、刺激和可选反馈”叫一个 <button class="term" data-term="Trial">Trial</button>，从中按精准时间点剪下来送进算法的那 1.2 秒脑电叫一个 <button class="term" data-term="Epoch">Epoch</button>。在 1000 Hz <button class="term" data-term="采样率">采样率</button>下，每 1 毫秒正好记下 1 个点，一个 Epoch 刚好是一张 1200 × 9 的二维数表（1200 行时间 × 9 列通道）。采集若缺帧缺样就直接作废重采，绝不拿零硬填。进入滤波前，<button class="term" data-term="signal_model.py">signal_model.py</button> 的 <button class="term" data-term="validate">validate</button> 还会先做一遍<button class="term" data-term="坏道">坏道</button>体检，凡是某路信号几乎拉成直线（<button class="term" data-term="标准差">标准差</button>小于 0.5 <button class="term" data-term="µV">µV</button>）或者猛跳爆表（峰峰值超过 300 µV），就立即拦下来提示查电极接触和眨眼。</p>
+<p>接下来的 35–45 Hz <button class="term" data-term="带通">带通滤波</button>，就像把钢琴两端的琴键全盖上、只留 40 Hz 附近那一小段。高频 40 Hz 的二次<button class="term" data-term="谐波">谐波</button>（80 Hz）在头皮上本就微弱，留在这 10 Hz 窄窗里就能顺手把慢漂移、8–12 Hz 的 <button class="term" data-term="α">α</button> 节律和 50 Hz <button class="term" data-term="工频">工频</button>干扰压下去一大截。不过正如本地模拟器 <button class="term" data-term="simulate">simulate</button> 故意加入的同频干扰那样，混在 40 Hz 里面的背景<button class="term" data-term="噪声">噪声</button>是带通挡不住的，得留给下一章的多通道空间滤波来收拾。</p>
+<div class="math">1200 × 9 → 9 × 1200 → 9 × 1400 → 9 × 1200<small>先转置成“通道 × 时间”　→　左右两端各镜像延拓 100 点　→　201 点滑动加权输出，恰好回到 1400 − 201 + 1 = 1200 点</small></div>
+<p>具体到代码，<button class="term" data-term="preprocess">preprocess</button> 采用 201 <button class="term" data-term="抽头">抽头</button>的 <button class="term" data-term="FIR">FIR</button> 滤波器，并通过 <button class="term" data-term="FFT">FFT</button> 驱动的 <button class="term" data-term="fftconvolve">fftconvolve</button> 居中做一次滤波。为什么要在两端做<button class="term" data-term="反射">反射</button>填充？假如一条短序列是 1、2、3、4，往左边照镜子补两格就变成 3、2｜1、2、3、4，这样做既避免了起点终点突然掉到 0 引起振铃，又确保每一段只借自己的边缘数据，训练段和测试段彼此井水不犯河水。也正因为居中滤波需要用到后方 100 个点，所以必须等这 1.2 秒整段采齐再统一处理。</p>
+<div class="card" id="delay"><div class="kicker">同步练习　 /　 为什么 40 Hz 这么怕“差几毫秒”？</div><h3>时间轴只偏 10 毫秒，波形就几乎翻了个身</h3>
+<div class="row controls"><label for="lag">额外错位</label><input type="range" id="lag" min="0" max="25" step=".5" value="10"><output id="angle"></output></div>
+<canvas id="delayPlot" aria-label="参考和错位正弦波"></canvas><div class="spread waveLegend"><span>实线　参考载波　<span class="amber">虚线　延迟错位后的载波</span></span><span id="cosine"></span></div>
+<div class="math">相位差 = 360° × 40 × 错位毫秒数 ÷ 1000</div>
+<p>在 10 Hz 低频下，差 10 毫秒才偏过 36°；可到了 40 Hz，一整圈只有短短 25 毫秒，每错开 1 毫秒相位就要歪掉 14.4°。只要时间起点偏上 10 毫秒，两条波就错开 144°，波峰快对上波谷了；拖到 12.5 毫秒更是彻底反相 180°，直接把比特 0 错认成比特 1。顺便拖动到 25 毫秒看看，虽然 40 Hz 载波重新重合了，可 200 ms 的码元边界依然错位一拍，所以单靠载波波峰找回起点是行不通的。</p>
+<table><thead><tr><th>六轮训练后 · 本地合成压力测试</th><th><button class="term" data-term="LTD">LTD</button></th><th><button class="term" data-term="STD">STD</button></th><th><button class="term" data-term="LSTD">LSTD</button></th><th><button class="term" data-term="基线">基线</button></th></tr></thead><tbody>
+<tr><td>延迟匹配 82 ms，抖动标准差 2.6 ms</td><td>80.00%</td><td>93.33%</td><td><b>90.83%</b></td><td>69.17%</td></tr>
+<tr><td>抖动标准差扩大到 6 ms</td><td>47.50%</td><td>54.17%</td><td>53.33%</td><td>44.17%</td></tr>
+<tr><td>测试延迟多偏了 10 ms（92 ms）</td><td>6.67%</td><td>6.67%</td><td><b>6.67%</b></td><td>5.00%</td></tr>
+<tr><td>无目标响应（纯噪声对照）</td><td>3.33%</td><td>4.17%</td><td>4.17%</td><td>3.33%</td></tr></tbody></table>
+<small>表格数字引自 <button class="term" data-term="REPORT.md">REPORT.md</button> 的历史独立合成测试（每行 120 次）。上方滑块只计算理想正弦错位，两者互相印证为何延迟偏移 10 ms 就足以把成绩从 90.83% 打回 6.67%。注意合成器与解码器共享刺激模型，数字只作压力参考，不能外推到真人；第一行里短码成绩超过融合也正说明了有限样本下噪声的随机起伏。</small></div>
+<h3>想把起点卡在毫秒级，得把三个<button class="term" data-term="时钟">时钟</button>拆开核对</h3>
+<ol class="steps"><li><h4>显卡究竟在什么时候把第一帧交出去？</h4><button class="term" data-term="Qt">Qt</button> 在每帧提交完成后发出 <button class="term" data-term="frameSwapped">frameSwapped</button> 回调，程序立刻用高精度单调时钟 <button class="term" data-term="perf_counter">perf_counter</button> 记下软件零点。Windows 下有 <button class="term" data-term="ANGLE">ANGLE</button> 和 <button class="term" data-term="OpenGL">Desktop OpenGL</button> 两条渲染路径，本机 240 Hz 主屏切到 ANGLE 后黑屏短测跑到 239.987 Hz，说明软件交换已经紧贴 240 Hz。上机前务必关闭 <button class="term" data-term="VRR">VRR</button>（防刷新间隔乱飘）和 <button class="term" data-term="HDR">HDR</button>（防亮度曲线被重映射）。</li>
+<li><h4>那一刻对应脑电数据流里的第几个采样点？</h4><button class="term" data-term="sync_eeg.py">sync_eeg.py</button> 的 <button class="term" data-term="Clock.index">Clock.index</button> 会持续盯住最近 4 到 200 批脑电包的到达时刻，算每批到达时间减去累计样本数对应的偏移量，再取第 10 百分位（<button class="term" data-term="抖动">P10</button>）滤掉偶尔的传输排队拖延。最终基准索引等于“负的 P10 偏移加上正的 <button class="term" data-term="USB">USB</button> 缓冲补偿毫秒数”再取整。一旦 P90−P10 抖动超过 20 ms 就直接报错，纯软件同步在标记和取数时更卡死在 5 ms 门限以内；如果接上了共享时基的硬件 <button class="term" data-term="Trigger">Trigger</button>，则以触发索引为准，但两者若相差超过 150 点也会立刻拒收。</li>
+<li><h4>光打到眼球、信号传到枕叶，还要等多久？</h4>显卡交出画面后，显示器面板要过一段<button class="term" data-term="显示延迟">显示延迟</button>才真正发光，光线进了眼睛再到枕叶出现稳定脑电还有一段<button class="term" data-term="视觉延迟">视觉延迟</button>。<button class="term" data-term="Stream.mark">Stream.mark</button> 会把这两段延迟加到基准索引上，<button class="term" data-term="Stream.read">Stream.read</button> 才从真正起效的位置往后切满 1200 点（默认缓冲 0、显示 0、视觉 80 ms）。实际发出的光强必须拿<button class="term" data-term="光电">光电二极管</button>单独验光；校准总延迟则可用 <button class="term" data-term="delay_scan">delay_scan</button> 仅凭训练标签在最后三路平均信号上从 0 扫到 180 ms（步长 2 ms），注意它估的是总延迟，已经实测出的显示延迟千万别重复加两遍。</li></ol>
+<p class="note">运行期只要脑电断流超过 100 ms、批次时间跳变超过 90 ms，或者单帧间隔拖过 1.9 个刷新周期，这一试次就会被安全作废。<button class="term" data-term="掉帧率">掉帧率</button>与累计<button class="term" data-term="漂移">相位漂移</button>都由 <button class="term" data-term="Timing">timing_summary</button> 依据软件交换时刻统计，物理出光需要另行测量；更重要的是，永远不要偷看测试集答案去倒推延迟参数。</p></section>
+<section id="c3"><div class="kicker">第 3 章　 /　 式 3–7 · 表 II–IV</div><h2>整句记得少，短语却见过很多次</h2>
+<p>想让用户舒服地用上脑机键盘，最怕开机先做半小时校准。可如果你把 40 个字符的训练压到只录 1 轮，麻烦马上找上门来，每个 6 位长码手里只有孤零零一条录音，脑电里又夹着大量随机噪声，电脑根本分不清哪部分是稳定的视觉响应、哪部分是这一秒偶然飘过的杂音。</p>
+<p>作者在这里想到了一招非常漂亮的“化整为零”。40 个 6 位长码虽然互不相同，可拆成连续 4 位的小短语以后，全宇宙总共只有 2⁴ = 16 种排列，不同字符里反复撞见同一段 4 位短语。比如字符 A（000001）的开头“0000”，在别的字符里也频频露面。把所有字符里相同的 4 位短语归到同一个抽屉里一起求<button class="term" data-term="模板">模板</button>，就算只练了 1 轮，每个短语抽屉里也能瞬间攒出好几段录音来互相抵消噪声。</p>
+<div class="card lab" id="lab4"><div class="kicker">实验台 04　·　滑窗、汇集与权重</div><div class="spread"><h3>亲眼看一条 6 位长码怎么切出三段 4 位短码</h3><div class="row"><select id="longPick" aria-label="滑窗字符"></select><button id="example">回到 A</button></div></div>
+<div class="two"><div id="windows"></div><div class="pad" id="split"></div></div>
+<p class="note">把 0.8 秒（800 点）的观察窗每次往右挪 1 位（200 点），1.2 秒长码就切出三段，用左闭右开区间记作 [0,800)、[200,1000)、[400,1200)。点选任意字符，下方柱图里它落进的桶会高亮成琥珀色。</p>
+<div class="row controls"><label for="nt">训练轮数 Nₜ</label><input id="nt" type="range" min="1" max="6" value="1"><output id="rounds"></output></div>
+<div class="bars" id="bars"></div><div id="totals" class="note"></div>
+<div class="math">μ<sub>LT</sub> ∶ μ<sub>ST</sub> = 0.2 Nₜ ∶ 1<div id="weight"></div><div class="mix"><div id="ratio"></div></div><small id="norm"></small></div>
+<div id="worked"></div></div>
+<p>式 3 的精妙处就在按<button class="term" data-term="短码">四位子码</button>跨字符、跨时间起点<button class="term" data-term="池化">汇集</button>。每一轮 40 个目标各切 3 窗，一共产生 120 段短窗，分进 16 个桶里平均每桶 7.5 段（在本地码表里实际落在每桶 6 到 9 段），账面样本数直接涨到长码单类的 7.5 倍。不过也要心里有数，同一试次里相邻两个短窗共用 600 个重叠采样点，它们带着相关性，不能天真地等价成完全独立采了 7.5 遍；同时这里画的是原始窗口数，只录 1 轮<button class="term" data-term="训练">训练</button>时，代码内部还会先走一步数据<button class="term" data-term="增广">增广</button>。</p>
+<h3>跟着代码走一遍，一份训练记录怎样算出最终预测？</h3>
+<p>打开 <button class="term" data-term="lstd.py">lstd.py</button>，从 <button class="term" data-term="LSTD.fit">LSTD.fit</button> 顺着往下读。经过 35–45 Hz 滤波后，每次试次都是一张 9 行通道 × 1200 列时间的数表。整条解码流水线反复只干两件事，先找出一组好权重把 9 路通道合并成信噪比更高的几路，再算算合并后的曲线跟 40 个<button class="term" data-term="分类">候选</button>里谁长得最像。</p>
+<ol class="steps">
+<li><h4>第 1 步 · 只练一轮不够算协方差？先借邻居规律做增广</h4>当每个目标只有 1 条训练录音时，这条录音本身就是类均值，类内偏差直接归零，后面的广义特征值求解就会卡壳。<button class="term" data-term="SAME">SAME</button> 的思路是先估计大脑信号源传到头皮各通道的混叠矩阵，再把残差加回去生成新样本；<button class="term" data-term="msSAME">msSAME</button> 则进一步联合多个目标一起估计，让混叠矩阵更稳。<p><span class="pill local">本地实现</span>　<button class="term" data-term="branches">branches</button> 一旦检测到每类只有 1 条数据，就调用 <button class="term" data-term="augment">augment</button>。程序先按各码字的正负极性构造 40 Hz 正余弦参考波，算出各通道的投影系数并在屏幕五邻域上取平均，以此重建出干净的相位锁定成分；再把真实信号减掉重建波得到的残差循环挪移 113 点、缩成四分之一，一加一减拼出两条新副本。加上原件一共每类 3 条，既解开了矩阵退化的死结，又老老实实只用了本轮训练数据。</p></li>
+<li><h4>第 2 步 · <button class="term" data-term="DSP">DSP</button> 先把九支话筒缩成最有区分力的五路</h4>在正式区分长短码之前，先做一次全盘降维。<button class="term" data-term="dsp">dsp</button> 希望把 9 路信号线性组合成 5 路黄金视角，让不同字符的平均脑电拉得尽量开（类间散度大），同时让同一个字符的多次录音挤得尽量紧（类内散度小）。代码先算各类均值相对总体均值的类间<button class="term" data-term="矩阵">矩阵</button>，再算单次减本类均值的类内矩阵，交给 <button class="term" data-term="eigh">eigh</button> 求解<button class="term" data-term="特征值">广义特征方向</button>并留出最大的 5 个。乘上这张 5 × 9 的<button class="term" data-term="投影">投影</button>表后，每条试次就从 9 × 1200 瘦身成了 5 × 1200。</li>
+<li id="long"><h4>第 3 步 · <button class="term" data-term="LTD">LTD</button> 听整句（<button class="term" data-term="ms-eTRCA">ms-eTRCA</button>）</h4>如果说上一步 DSP 盯着“不同字要分开”，这一步的 <button class="term" data-term="TRCA">TRCA</button> 则专心盯住“同一个字反复看的时候，哪组通道混音最稳定、每次都能重现”。它在每个时刻对 5 路输入做加权求和，这种只沿通道方向混音的操作叫<button class="term" data-term="空间滤波">空间滤波</button>。计算前先按通道<button class="term" data-term="去均值">去均值</button>去掉直流偏置，再为每类攒出两张核心矩阵。
+<div class="math"><button class="term" data-term="S">S</button> = 类平均模板 × 模板ᵀ<br><button class="term" data-term="Q">Q</button> = 各次 <button class="term" data-term="X">X</button> Xᵀ 的平均<br>S <button class="term" data-term="v">v</button> = <button class="term" data-term="λ">λ</button> Q v　　λ = (vᵀ S v) / (vᵀ Q v)</div>
+盯住这个比值 λ 就能一眼看穿它的直觉。分子是把多次录音平均之后剩下的能量，分母是单次录音原本的总能量。如果某一路通道每次都在固定节拍上同步起伏，平均后能量几乎不掉，λ 就很高；如果全是杂乱噪声，多次一平均正负抵消，分子塌下去，λ 就很小。考虑到单目标数据有限，<button class="term" data-term="_train">_train</button> 还按 ms-eTRCA 的思想把屏幕上最近 5 个位置（含自己）的 S 和 Q 各自相加借力，再由 <button class="term" data-term="_filter">_filter</button> 挑出最大 λ 对应的方向。40 个目标各贡献 1 个 5 维方向，摞在一起组成 40 × 5 的集成滤波矩阵 <button class="term" data-term="W">W</button>。<details open><summary>两支话筒手算一遍　·　空间滤波怎么把共同干扰一刀切掉？</summary>假设某一毫秒，两支话筒录到的电压分别是 5 + 2 = 7 和 5 − 2 = 3。其中“5”是两路同时混进来的眨眼共模干扰，“+2”和“−2”才是相反极性的目标脑电。傻傻取平均得到 (7 + 3) / 2 = 5，想听的脑电全抵消没了，只留下一堆干扰；换成权重 (0.5, −0.5) 再加权，算出 0.5 × 7 − 0.5 × 3 = 2，干扰 5 凭空消失，目标信号干干净净浮出来。把这同一组权重照搬到全部 1200 个时刻，就得到一条清爽的新波形。TRCA 和 DSP 做的就是用矩阵自动替你找出最优的那组权重。</details>
+<details><summary>代码对照　·　式 4 的分母比例、岭正则与归一化</summary>把式 4 分母里的<button class="term" data-term="协方差">协方差</button>总和写成均值，对同一类别只差一个正常数，不影响最大特征方向。为了防止样本少时分母矩阵病态求逆炸掉，代码用<button class="term" data-term="岭">岭</button>正则给 Q 的对角线统统垫上一个小正数（取 10⁻¹⁰ 与“迹 × 10⁻⁵ ÷ 维数”的较大者），算完再把方向向量 v 归一化到长度 1。前一步 DSP 里同样垫了 10⁻⁹ 与“类内矩阵的迹 × 10⁻⁴”的较大者，这两个小常数都属于本地稳健性设定。</details></li>
+<li id="short"><h4>第 4 步 · <button class="term" data-term="STD">STD</button> 听三段短语（<button class="term" data-term="eTRCA">eTRCA</button>）</h4>短码分支同样拿 DSP 投影后的 5 路数据干活，但先把每条 5 × 1200 滑窗切成三段 5 × 800。<button class="term" data-term="indices">indices</button> 把每段对应的 4 位<button class="term" data-term="二进制">二进制</button>子码直接翻译成 0 到 15 的桶号，把不同目标、不同起点的相同短码倒进同一个桶里训练空间滤波器。因为每个桶本身就汇集了全屏幕多处目标的片段，这里不再合并屏幕邻居，16 个桶各自练出一个 5 维方向，拼成 16 × 5 的短码集成矩阵。测试时，<button class="term" data-term="coefficients">coefficients</button> 分别拿三段 800 点窗口去和短码库比对，再按每个候选字符的三张“桶号清单”查表取出三票，按式 6 取三票平均。即便像 A（000001）这样前两段都掉进 0000 桶，也要分别用第 1 窗和第 2 窗各自打分再求平均。</li>
+<li id="decision"><h4>第 5 步 · 式 5 至 7　·　怎样比形状、又怎样把长短分合起来？</h4>打分工具是大家最熟的 <button class="term" data-term="Pearson">Pearson 相关 ρ</button>。它先把通道去均值，再把滤波后的测试矩阵和候选模板拉成两条长向量，算内积再除以各自长度之积，专心比较起伏形状一不一样，不受整体音量忽大忽小干扰。完全同拍趋近 +1，完全反相趋近 −1。
+<div class="math">短码分 = (第一窗票 + 第二窗票 + 第三窗票) / 3<br>最终总分 = <button class="term" data-term="μ">μ_LT</button> × 长码分 + μ_ST × 短码分</div>
+<button class="term" data-term="Branch.correlate">Branch.correlate</button> 里藏着一个很聪明的代数加速，用到了 <button class="term" data-term="Gram">Gram 矩阵</button>。<button class="term" data-term="转置">转置</button>把矩阵行列对调，对单个时间点的两列数据 <button class="term" data-term="x">x 和 a</button> 来说，(Wx)ᵀ(Wa) 恒等于 xᵀ(WᵀW)a。与其每次都把 5 路数据铺开成 40 路再做乘积，不如提前存好一张小小的 5 × 5 矩阵 WᵀW，结果跟展开硬算分毫不差，速度却快得多。最后 <button class="term" data-term="LSTD.scores">LSTD.scores</button> 吐出长码、短码、融合三组得分，<button class="term" data-term="predict">predict</button> 取融合分最高的那一位作为输出。<p class="note">读源码时留个神，别把两个 μ 认混。代码里 <button class="term" data-term="Branch.mu">Branch.mu</button> 存的是各类平均模板，式 7 真正的长短融合权重存在 <button class="term" data-term="weights">weights</button> 里。</p></li>
+<li id="cv"><h4>第 6 步 · 用训练集内部模拟考来定融合权重（<button class="term" data-term="MCCV">MCCV</button>）</h4>训练轮数 <button class="term" data-term="Nt">Nₜ</button> 很少时，长码模板还不稳，短码样本充沛更靠谱；等轮数攒起来了，长码完整的 6 位上下文优势凸显，比重就该往上提。公式 μ_LT ∶ μ_ST = 0.2 Nₜ ∶ 1 给的就是这条经验趋势。而到了六轮在线训练，<button class="term" data-term="calibrate">calibrate</button> 会更进一步，只在训练集内部做 20 次<button class="term" data-term="分层">分层</button>抽考。每一回都从 40 类里各自随机留出 1 整次当<button class="term" data-term="验证集">验证集</button>（200 次练、40 次考，即 5 比 1），而且务必先按整条长码切分，再在剩下的训练折里重头跑增广、DSP、切短窗与训练。如果先切短窗再乱序抽样，同一句里重叠 600 点的片段就会悄悄漏进考卷，把验证成绩虚抬上去。
+<p>每次模拟考都会把 19 组候选权重挨个试一遍（长权从 0.1 到 1 配短权 1，再换长权 1 配短权 0.9 到 0.1，步长 0.1），平手时优先靠近<button class="term" data-term="归一化">归一化</button>后的默认比值，把 20 次胜出的权重逐项平均，最后再用全部训练数据练出正式模型。只练 1 轮时直接沿用默认公式。报告里某次六轮合成曾选出 0.42 和 0.98，那是单次数据的实测结果，不能当成放之四海皆准的固定常数。</p></li></ol>
+<details><summary>如果你以前学过 CCA、FBCCA 或 TDCA，怎么跟这里接上头？</summary><p>经典 <button class="term" data-term="CCA">CCA</button> 给每个候选频率配一组标准正余弦参考波，和脑电求最大相关；<button class="term" data-term="FBCCA">FBCCA</button> 再架一层<button class="term" data-term="滤波器组">滤波器组</button>把基频和多次谐波分开加权；<button class="term" data-term="TDCA">TDCA</button> 则把多时刻拼接起来增强时空判别力。放在这套 40 Hz 码字系统里，所有 40 个目标频率完全相同，如果照搬同一组 40 Hz 正余弦参考，谁在哪一段翻过相的信息会丢得一干二净，因此必须把 6 段码元的时间顺序完整留住。</p><p>你代码里还保留了一套旧版的 <button class="term" data-term="基线">Templates 正交相位基线</button>。它的 <button class="term" data-term="features">features</button> 逐段对 40 Hz 做<button class="term" data-term="复数">复数</button>投影（实部、虚部好比两根互相垂直的标尺，同时锁住幅度和相位），把 6 段 × 9 路 × 2 分量摊成 108 维向量并归一化，直接和各类均值模板算内积。它只作为旁听对照单独记分，不掺和 LSTD 的最终判决。</p></details></section>
+<section id="c4"><div class="kicker">第 4 章　 /　 第 5 页 · 式 8–15 的核对边界</div><h2>换一个人来戴脑电帽，能少练几轮吗？</h2>
+<p>辨认新同学的手写体时，虽然你从没见过他写的字，可心里已经存着几十个人的字帖底子，大致笔画架构一望便知，只差摸清他特有的倾斜角度和连笔习惯。<button class="term" data-term="迁移">跨被试迁移学习</button>打的正是这个算盘，想借用老被试积累下来的脑电模板，让新人尽量少做甚至不做漫长校准就能上手。难点在于人与人之间头骨厚薄、脑区折叠和视觉延迟都不一样，直接硬套别人模板很容易把 40 Hz 相位对歪。</p>
+<div class="call"><span class="pill unknown">未公开/待核对</span>　现有核对记录能明确这篇论文做了跨被试迁移分析（第 5 页式 8–15），但原稿 PDF 与作者源码暂未到手，不足以逐式复原完整迁移推导。你本地 <button class="term" data-term="extensions.py">extensions.py</button> 里的 <button class="term" data-term="Transfer">Transfer</button> 目前只预留了接口约定（接收源被试训练集与本人的少量校准数据），尚未落地训练代码，也没有本地迁移成绩可报。下文先讲清你可以马上用上的评估与排障工具，绝不替缺失的式子瞎补编号。</div>
+<p>等你日后真要复现“极少校准”实验，评估规矩很清楚，把新用户允许使用的校准轮数锁死（例如 1 轮），分别跑“只用本人”和“加入他人迁移”两套流程，同时把该新人的独立测试集严严实实封存到最后统一算分，这样才算公平对照。</p>
+<div class="card lab" id="lab5"><div class="kicker">实验台 05　·　速度与准确率</div><h3>同一份成绩，每分钟到底传出多少信息？</h3><p>挑打字员不能只看打字快、也不能只看零错字，得把“字库多大、答对几成、每字花几秒”折算到同一把尺子上。<button class="term" data-term="ITR">ITR</button>（信息传输率）正是脑机领域最通用的尺子，它在目标等概率出现、错误均匀分散到其余选项的理想假设下，把表现折算成每分钟比特数。下面默认填入的是你本地 6 轮合成案例的成绩，试着切一下三种周期预设，感受“找字时间”有多影响最终速率。</p>
+<div class="three controls" id="itrInputs"><label>准确率 P %<input type="number" id="acc" value="90.83" min="0" max="100" step="any"></label><label>目标数 M<input type="number" id="targets" value="40" min="2" step="1"></label><label>周期 T 秒<input type="number" id="period" value="2.7" min="0" step="any"></label></div>
+<div class="tags" id="presets"><button data-t="1.7">论文折算 1.7 s</button><button data-t="2.7">本地默认 2.7 s</button><button data-t="3.2">含测试反馈 3.2 s</button></div>
+<div class="math">B = log₂ M + P log₂ P + (1−P) log₂((1−P)/(M−1))<br>ITR = B × 60 / T</div>
+<div class="data" id="result" aria-live="polite"></div><div id="calc"></div>
+<p class="note">公式里三项各有分工，log₂ <button class="term" data-term="M">M</button> 是全对时单次选字能传出的最大比特数，把准确率 <button class="term" data-term="P">P</button> 换成小数后，后面两项负责扣除答错带来的信息损失（<button class="term" data-term="log">log₂</button> 以 2 为底）。算出的单次信息量 <button class="term" data-term="B">B</button> 除以单次耗时 <button class="term" data-term="T">T</button> 再乘 60 秒，就成了每分钟比特数。代码 <button class="term" data-term="records.py">records.py</button> 的 <button class="term" data-term="itr">itr</button> 规定，准确率没超过<button class="term" data-term="随机水平">随机水平</button>（1/M）一律记 0，全对时跳过最后一项避免算 0×log 0。</p></div>
+<p>看论文和做汇报时，特别要留心分母 T 到底包了哪些时间。1.7 秒只算了论文的 0.5 秒提示加 1.2 秒刺激；2.7 秒把提示换成了你本地默认的 1.5 秒；3.2 秒再算进指定测试的 0.5 秒红框反馈。真正戴帽上机时还有预检、等待采样、重采和轮间休息，所以报告里把“固定折算、有效试次实耗、全程实耗”并列写出来，才不会让数字误导自己。</p>
+<h3>怪算法分不准之前，先验一验脑子里有没有 40 Hz 响应</h3>
+<p>想知道台上的歌声到底来自歌手还是背景音响，最实在的办法是先录一段静场、再录一段开唱做对照。<button class="term" data-term="diagnostics.py">diagnostics.py</button> 的单目标诊断 <button class="term" data-term="assessment">assessment</button> 正是这么做的。它把静息黑屏与全同相 40 Hz 刺激成对采集下来，先去均值，再乘上两头渐隐的 <button class="term" data-term="Hann">汉宁窗</button>（<button class="term" data-term="np.hanning">np.hanning</button>）压住截断边缘带来的<button class="term" data-term="频谱泄漏">频谱泄漏</button>，随后送进 2000 点 <button class="term" data-term="rFFT">rFFT</button>。这样<button class="term" data-term="频谱">频谱</button>每格刚好宽 1000 ÷ 2000 = 0.5 Hz，第 80 号格稳稳对准 40 Hz。顺带提醒，频谱计算里补零只是把频率标尺画得更密，绝不能替你凭空补回丢失的真实脑电。</p>
+<div class="three" style="margin:18px 0"><div><h4><button class="term" data-term="SNR">SNR</button> &gt; 3 <button class="term" data-term="dB">dB</button></h4>拿 40 Hz 处的<button class="term" data-term="功率">功率</button>，除以左右邻频 36、37、38、42、43、44 Hz 六格的平均功率，取常用对数再乘 10，看 40 Hz 这根针是不是真比周围高出一截。</div><div><h4><button class="term" data-term="Gain">Gain</button> &gt; 3 dB</h4>同盯 40 Hz 这一格，拿刺激态功率除以静息黑屏功率换算分贝。超过 3 dB 意味着睁眼看刺激后，40 Hz 能量至少翻了一倍。</div><div><h4><button class="term" data-term="PLV">PLV</button> &gt; 0.5</h4>把每次重复测到的 40 Hz 相位画成等长小箭头再求平均长度。每次都稳稳指着同一方向就趋近 1，乱指一通则抵消到接近 0。</div></div>
+<p><span class="pill local">本地实现</span>　只有当九路均无坏道、至少采够 3 对静息与刺激，并且至少有 2 条通道各自同时迈过上面三条<button class="term" data-term="门限">门限</button>，系统才算过暂定初筛。<button class="term" data-term="重复性">时域重复性</button>则会顺手在<button class="term" data-term="时间轴">时域</button>检查平均波形能量和残差能量的比值。请记住这些门限都是工程排障门槛，不能当临床判据。等进到正式指定测试，再用总<button class="term" data-term="准确率">准确率</button>和<button class="term" data-term="混淆矩阵">混淆矩阵</button>定位错因，矩阵里 A 行 M 列写着几，就代表系统把你盯着的 A 误判成了几次 M。</p>
+<div class="card"><h3><button class="term" data-term="Free">自由注视</button>为什么宁愿空白，也不随便猜一个字？</h3><p>真用脑电打字时，你难免分神、眨眼或者干脆移开视线歇一会儿，此时如果系统照常强行挑最高分上屏，聊天框立刻会被乱码刷屏。所以本地自由模式给<button class="term" data-term="拒识">拒识门限</button>上了双保险，最高融合分低于 0.12 直接放弃，最高分领先第二名不到 0.04 同样放弃。举个例子，第一名 0.18、第二名 0.16，虽然迈过了 0.12 这道坎，可领先幅度只有 0.02，系统依然判定把握不足、选择拒识。另外别把融合分当成百分制概率，它是加权后的相关系数。</p><p>为了进一步防手滑，<button class="term" data-term="Keyboard.feed">Keyboard.feed</button> 要求连续两个时间窗都稳稳指向同一个字符才真正落字，落完立刻冷却一窗，一直盯着同一个键也不会疯狂连打。键盘右下角四个功能键分别是 +（空格）、−（退格）、*（清空）、/（确认结束）。因为自由模式下没有人提前知道你心里想按哪个键，所以这类记录不报准确率。</p></div></section>
+<section id="c5"><div class="kicker">第 5 章　 /　 论文与本地代码</div><h2>哪些照着论文做，哪些是本地工程微调？</h2>
+<table class="comp"><thead><tr><th>核对维度</th><th><span class="pill">论文已核对</span></th><th><span class="pill local">本地实现</span></th></tr></thead><tbody>
+<tr><td>显示与布局</td><td>240 Hz 刷新率，1920 × 1080，5 × 8 网格，方块 200 像素</td><td>同分辨率下 40 目标底部预留约 5.4% 进度栏，方块缩至 189 像素。100 Hz 标为实验性，另扩展支持 160、240、320 Hz。</td></tr>
+<tr><td>试次时长</td><td>0.5 秒提示 + 1.2 秒刺激；测试另加 0.5 秒反馈</td><td>默认把黄三角延长到 1.5 秒方便找字（高级设置可切回 0.5 秒）。6 轮训练 240 次净耗时 648 秒，3 轮测试 120 次净耗时 384 秒。</td></tr>
+<tr><td>码表与窗</td><td>6 位选 40 码，高斯窗参数 γ = 50、σ = 20</td><td>独立构造达到 48 对下界的码表，窗中心取对称中点 (C−1)/2。作者原表 Table S.I 与逐帧序列待核。</td></tr>
+<tr><td>采集与滤波</td><td>Neuroscan，1000 Hz，硬件带通加 35–45 Hz FIR</td><td>eego 枕区九路，软件用 201 抽头 FIR 逐段反射延拓居中滤波，不重复施加硬件滤波。</td></tr>
+<tr><td>训练细节</td><td>msSAME 增强、DSP 投影、LTD/STD 长短两路</td><td>单轮时生成两份残差移位副本，DSP 保留 5 维，长码合并屏幕五邻域（含自身）。原补充材料参数未知。</td></tr>
+<tr><td>融合选权</td><td>默认 0.2Nₜ 比 1；在线 6 轮用 20 次分层 5 比 1 MCCV</td><td>网格枚举 19 组权重，同分向默认比值靠拢，20 次优胜权重取平均。原文完整网格与并列细则待核。</td></tr>
+<tr><td>跨被试与交互</td><td>包含跨被试迁移学习与极少校准分析</td><td>当前只训练本人模型，迁移仅留协议接口；自由注视、双门限拒识与时序自动重采属于本地扩展。</td></tr>
+<tr><td>实验成绩</td><td>核对记录中的 93.17% 对应 10 人完整训练，表 V 为模拟在线</td><td>90.83% 来自本地一组合成脑电压力测试。两边数据来源与条件完全不同，不能把两个百分数相减当作复现差距。</td></tr>
+</tbody></table>
+<h3>本地有两份代码，上手先认清路径</h3>
+<p><button class="term" data-term="BCI_HF160">BCI_HF160</button>（独立实验版）　<code>BCI_HF160</code><br><button class="term" data-term="hf160_lab">hf160_lab</button>（工作台融合版）　<code>BCI_Fusion_20261226\Workbench\timeflux_eego-master\hf160_lab</code></p>
+<p>两边共用同一套 40 字符码表，<button class="term" data-term="lstd.py">lstd.py</button> 核心逻辑逐行一致（仅模块导入路径有别）。差异在两处，一是两份 <button class="term" data-term="protocol.py">protocol.py</button> 里默认写的 <button class="term" data-term="RATE">RATE</button> 常量分别为 160 和 320（融合版启动时会实测屏幕刷新率，常量只当默认占位）；二是融合版在指定测试里多挂了一条 <button class="term" data-term="MLP">MLP</button> 辅助评分分支，由 <button class="term" data-term="neural.py">neural.py</button> 计算，它属于本地旁路扩展，并没有把论文核心的 LSTD 改成 LSTM。</p>
+<h3>文件地图　·　按数据流顺序读最轻松</h3><p class="note"><button class="term" data-term="Python">.py</button> 是源码脚本，<button class="term" data-term="CSV">.csv</button> 是码表数据，<button class="term" data-term="MD">.md</button> 是记录文档。想完整跟通一次从刺激到出字的旅程，按“协议生成 → 时钟切片 → LSTD 解码 → 诊断与记录”的顺序点开每个文件名就能看到它的职责。</p><div id="files" class="maps" style="margin-top:16px"></div>
+<details><summary>跟读核心函数名　·　点任意函数看输入、动作与出处</summary><div id="funlist" class="row"></div></details>
+<p class="note">延伸背景材料（纯文本地址，离线阅读不加载）<br>msSAME 多刺激源混叠矩阵估计说明　https://github.com/RuixinLuo/Multi-Stimulus-SAME-DataAugmentation-SSVEP/blob/main/readme.md<br>国际 10-10 电极命名与位置示意（图 2.6）　https://escholarship.org/content/qt01r7n2z7/qt01r7n2z7_noSplash_43ebbadc54aa4671f7cbcab2c73de67c.pdf#page=34</p></section>
+<section id="c6"><div class="kicker">第 6 章　 /　 随查随用</div><h2>全论文 &amp; 全代码名词百科字典</h2>
+<input id="query" type="search" placeholder="试试搜「码元」「ρ」「PO5」「_nearby」「msSAME」或任意文件名" aria-label="搜索字典"><div class="tags" id="cats"></div><div class="spread"><span id="summary" role="status"></span><button id="clear">清空筛选</button></div><div class="dict" id="entries"></div><div class="row pager"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button></div></section>
+<section id="c7"><div class="kicker">第 7 章　 /　 5 题互动自测</div><h2>合上正文，检验一下真懂了没有</h2><p>每题点选后会立刻给出解析。先靠脑子回忆再选，比反复重读记得牢得多。</p><form id="quiz"></form><div class="row"><button class="primary" id="submit">交卷看成绩</button><button id="again">重新做题</button><b id="score" aria-live="polite"></b></div></section>
+</main><dialog id="drawer" aria-labelledby="termTitle"><div class="spread"><span class="kicker" id="kind"></span><button id="close">关闭 ×</button></div><article id="definition"></article></dialog>
+
+<script type="application/json" id="terms">{
+ "BCI": [
+  0,
+  "Brain–Computer Interface",
+  "脑机接口",
+  "用脑活动替手按键",
+  "把注视引起的响应译成字符",
+  "lab.py · Lab"
+ ],
+ "EEG": [
+  0,
+  "Electroencephalography / Electroencephalogram",
+  "脑电记录与脑电图",
+  "隔着墙听一群人说话",
+  "从头皮电位差中寻找随刺激重复的成分",
+  "sync_eeg.py · Stream"
+ ],
+ "SSVEP": [
+  0,
+  "Steady-State Visual Evoked Potential",
+  "稳态视觉诱发电位",
+  "跟着鼓点反复拍手",
+  "周期视觉刺激可引出同频或倍频的脑电响应",
+  "diagnostics.py · assessment"
+ ],
+ "HF-SSVEP": [
+  0,
+  "High-Frequency SSVEP",
+  "高频稳态视觉诱发电位",
+  "把鼓点打得更密",
+  "此处用 40 Hz 载波，频率相同，码字不同",
+  "protocol.py · frames_for"
+ ],
+ "c-VEP": [
+  0,
+  "Code-Modulated Visual Evoked Potential",
+  "编码调制视觉诱发电位",
+  "认出一整串暗号",
+  "帮助理解用时间序列区分目标的思路，本文有明确的 40 Hz 载波",
+  "背景对照 · protocol.py"
+ ],
+ "CW": [
+  0,
+  "Code Words",
+  "码字",
+  "每盏灯的六位口令",
+  "一串六个二进制数字指定六段相位",
+  "protocol.py · WORDS"
+ ],
+ "bit": [
+  0,
+  "Binary Digit",
+  "比特、二进制位",
+  "只能填零或一的格子",
+  "六格可组成 64 种串，信息量也用比特计",
+  "protocol.py · codes"
+ ],
+ "Chip": [
+  0,
+  "Chip",
+  "码元",
+  "读口令时的一个音节",
+  "每位持续 200 ms，容纳 8 个周期",
+  "protocol.py · CHIP_MS"
+ ],
+ "载波": [
+  0,
+  "Carrier",
+  "载波",
+  "一条持续敲响的节拍",
+  "用 40 Hz 正弦承载每位的正负号",
+  "protocol.py · frames_for"
+ ],
+ "相位": [
+  0,
+  "Phase · 0 / π",
+  "相位与反相",
+  "同一时间一个在峰顶一个在谷底",
+  "表示周期进行到哪一步，差 π 弧度即半圈 180°",
+  "protocol.py · frames_for"
+ ],
+ "BPSK": [
+  0,
+  "Binary Phase-Shift Keying",
+  "二进制相移键控",
+  "同一枚硬币正面或反面朝上",
+  "用两种相差半圈的状态写 0 和 1，借用通信原理理解",
+  "protocol.py · 1−2b"
+ ],
+ "Gaussian": [
+  0,
+  "Gaussian Window",
+  "高斯包络窗",
+  "每个音节两端轻、中间响",
+  "平滑码元两端，调制波幅，边缘未必到零",
+  "protocol.py · frames_for"
+ ],
+ "Codebook": [
+  0,
+  "Codebook",
+  "码表",
+  "字符和口令的通讯录",
+  "本地把 40 个不同码分给 40 格",
+  "protocol.py · codes / codewords.csv"
+ ],
+ "Hamming": [
+  0,
+  "Hamming Distance",
+  "汉明距离",
+  "两行字逐格找不同",
+  "统计等长码有几位不一样，与屏幕远近无关",
+  "protocol.py · stats"
+ ],
+ "6D": [
+  0,
+  "Six-Dimensional Hypercube",
+  "六维超立方体",
+  "六个开关组成的房间地图",
+  "64 个点，每次只拨一个开关就沿一条边走，选 40 点至少留 48 条边",
+  "PAPER.md · 复现边界"
+ ],
+ "Cue": [
+  0,
+  "Cue",
+  "提示",
+  "先指给你看要找哪一格",
+  "黄三角帮助定位，论文 0.5 秒，本地默认 1.5 秒",
+  "protocol.py · cue_frames"
+ ],
+ "Stimulus": [
+  0,
+  "Stimulus",
+  "刺激",
+  "所有人同时报口令",
+  "40 个目标同步呈现各自的 1.2 秒序列",
+  "stimulus.py · paint"
+ ],
+ "Feedback": [
+  0,
+  "Feedback",
+  "反馈",
+  "听写后亮出答案",
+  "指定测试用红框显示预测 0.5 秒",
+  "protocol.py · stage"
+ ],
+ "Free": [
+  0,
+  "Free Spelling",
+  "自由拼写、自由注视",
+  "自己决定按哪一键",
+  "本地无指定答案，只有真实 40 目标 LSTD 可用",
+  "records.py · Keyboard.feed"
+ ],
+ "Trial": [
+  0,
+  "Trial",
+  "试次",
+  "从出题到结束的一次作答",
+  "一次完整任务，划分训练与验证的基本单位",
+  "records.py · Run"
+ ],
+ "Epoch": [
+  0,
+  "Epoch",
+  "脑电分段",
+  "从长录音剪出的一句",
+  "每试次对齐后取连续 1200 点供解码",
+  "sync_eeg.py · Stream.read"
+ ],
+ "Hz": [
+  1,
+  "Hertz",
+  "赫兹",
+  "每秒敲几下",
+  "40 Hz 一圈 25 毫秒，屏幕刷新与脑电采样也用这个单位",
+  "protocol.py · frames_for"
+ ],
+ "ms": [
+  1,
+  "Millisecond / s · second",
+  "毫秒与秒",
+  "秒表的小格",
+  "1 秒等于 1000 毫秒，此处每毫秒对应一个脑电采样点",
+  "protocol.py · trial_ms"
+ ],
+ "采样率": [
+  1,
+  "Sampling Rate",
+  "采样率",
+  "录音每秒记下多少个数",
+  "1000 Hz 即每通道每秒 1000 点",
+  "sync_eeg.py · Stream"
+ ],
+ "带通": [
+  1,
+  "Bandpass Filter",
+  "带通滤波器",
+  "只让某一段音高通过的筛子",
+  "突出 35 至 45 Hz 附近，频带边界存在过渡",
+  "lstd.py · preprocess"
+ ],
+ "FIR": [
+  1,
+  "Finite Impulse Response",
+  "有限冲激响应滤波器",
+  "用一把有限长的尺子做加权平均",
+  "本地用 201 个系数即 200 阶，逐段居中卷积",
+  "lstd.py · FIR"
+ ],
+ "抽头": [
+  1,
+  "Tap / Convolution",
+  "抽头与卷积",
+  "每移动一步重算一次加权和",
+  "一个抽头对应一个系数，当前点左右各用 100 点",
+  "lstd.py · fftconvolve"
+ ],
+ "反射": [
+  1,
+  "Reflect Padding",
+  "反射填充",
+  "在纸边竖镜子续画曲线",
+  "向两边各镜像 100 点，不重复端点，不跨试次",
+  "lstd.py · preprocess"
+ ],
+ "FFT": [
+  1,
+  "Fast Fourier Transform",
+  "快速傅里叶变换",
+  "把合奏拆成各个音高",
+  "高效计算频谱，也可加速卷积",
+  "lstd.py · fftconvolve"
+ ],
+ "rFFT": [
+  1,
+  "Real-input Fast Fourier Transform",
+  "实数输入快速傅里叶变换",
+  "对称图只保留一半",
+  "实信号的负频率可推回，诊断只取非负频率",
+  "diagnostics.py · spectrum"
+ ],
+ "Hann": [
+  1,
+  "Hann Window / Hanning Window",
+  "汉宁窗",
+  "在录音两头淡入淡出",
+  "对整段 1200 点加窗减轻频谱泄漏，和刺激包络分工不同",
+  "diagnostics.py · np.hanning"
+ ],
+ "谐波": [
+  1,
+  "Harmonic",
+  "谐波",
+  "一个音的整数倍泛音",
+  "40 Hz 的二次谐波为 80 Hz，超出当前解码通带",
+  "背景对照 · lstd.py · FIR"
+ ],
+ "α": [
+  1,
+  "Alpha Rhythm",
+  "阿尔法节律",
+  "和目标节拍混在一起的慢拍",
+  "模拟器加入随机 8 至 12 Hz 成分",
+  "signal_model.py · simulate"
+ ],
+ "工频": [
+  1,
+  "Power-line Interference",
+  "工频干扰",
+  "电源带来的嗡嗡声",
+  "本地合成信号含 50 Hz 干扰",
+  "signal_model.py · simulate"
+ ],
+ "Notch": [
+  1,
+  "Notch Filter",
+  "陷波滤波器",
+  "单独挖掉一小段音高",
+  "论文记录为硬件 50 Hz 陷波，本地软件未重复施加",
+  "LAB.md · 采集"
+ ],
+ "坏道": [
+  1,
+  "Bad Channel",
+  "坏道",
+  "没声或爆音的话筒",
+  "标准差低于 0.5 µV 或峰峰值超过 300 µV 会触发检查",
+  "signal_model.py · validate"
+ ],
+ "频谱": [
+  1,
+  "Spectrum",
+  "频谱与功率",
+  "给每个音高画一根柱子",
+  "本地单目标诊断对复频谱取模平方，再跨次平均",
+  "diagnostics.py · spectrum"
+ ],
+ "噪声": [
+  1,
+  "Noise / Artifact",
+  "噪声与伪迹",
+  "录音里的背景声和碰麦声",
+  "运动、工频甚至同频干扰都可能混进目标响应",
+  "signal_model.py · simulate"
+ ],
+ "去均值": [
+  1,
+  "Demeaning",
+  "去均值",
+  "给每条曲线重新定零线",
+  "每通道减去自己的时间平均，剔除恒定偏置",
+  "lstd.py · _train / Branch.correlate"
+ ],
+ "标准差": [
+  1,
+  "Standard Deviation / Peak-to-Peak",
+  "标准差与峰峰值",
+  "看平常偏多远和两端相隔多远",
+  "前者是偏差平方平均再开方，后者是最大减最小",
+  "signal_model.py · validate"
+ ],
+ "LSTD": [
+  2,
+  "Long-Short-Term Decoding",
+  "长短码联合解码",
+  "整句听写和短语听写合分",
+  "对每个候选的长短两路相关分数做线性融合",
+  "lstd.py · LSTD.scores"
+ ],
+ "LSTM": [
+  2,
+  "Long Short-Term Memory",
+  "长短期记忆网络",
+  "有门控制写入和遗忘的记事本",
+  "用来辨名的循环神经网络，本研究的 LSTD 没有这些门",
+  "lstd.py · 无此网络"
+ ],
+ "LTD": [
+  2,
+  "Long-Term Decoding",
+  "长码解码",
+  "整句对照原录音",
+  "每个六位目标用完整 1200 点计算匹配度",
+  "lstd.py · branches / long"
+ ],
+ "STD": [
+  2,
+  "Short-Term Decoding",
+  "短码解码",
+  "听三段重叠短语",
+  "三窗各对四位模板打分，按候选查表平均",
+  "lstd.py · coefficients"
+ ],
+ "短码": [
+  2,
+  "Sub-codeword",
+  "连续子码",
+  "六个字中截取连续四个字",
+  "从三种起点获得至多 16 类，跨位置合并同码",
+  "lstd.py · indices"
+ ],
+ "池化": [
+  2,
+  "Pooling / Sliding Window",
+  "汇集与滑窗",
+  "把不同页出现的同一句剪到一叠",
+  "窗长 800 点，步长 200 点，同一试次片段彼此相关",
+  "lstd.py · branches"
+ ],
+ "TRCA": [
+  2,
+  "Task-Related Component Analysis",
+  "任务相关成分分析",
+  "反复录同一句，找每次都听得清的混音比例",
+  "强调同任务跨试次的可重复成分",
+  "lstd.py · _train 的方法基础"
+ ],
+ "eTRCA": [
+  2,
+  "Ensemble Task-Related Component Analysis",
+  "集成任务相关成分分析",
+  "多位调音师一起听每个候选",
+  "把各类滤波方向叠起来共同计算相关，短码用此思路",
+  "lstd.py · Branch"
+ ],
+ "ms-eTRCA": [
+  2,
+  "Multi-Stimulus Ensemble Task-Related Component Analysis",
+  "多刺激集成任务相关成分分析",
+  "几张邻桌共享调音经验",
+  "长码先汇合邻域统计量再求各方向，最后集成",
+  "lstd.py · _nearby / _train"
+ ],
+ "空间滤波": [
+  2,
+  "Spatial Filter",
+  "空间滤波器",
+  "调节九支话筒的音量和正负",
+  "同一时刻沿通道加权求和，突出可分或可重复成分",
+  "lstd.py · dsp / _filter"
+ ],
+ "特征值": [
+  2,
+  "Generalized Eigenvalue Problem",
+  "广义特征值问题",
+  "比较不同调音方案的收益和代价",
+  "解 S v = λ Q v，取最大比值对应方向",
+  "lstd.py · _filter"
+ ],
+ "岭": [
+  2,
+  "Ridge Regularization",
+  "岭正则化",
+  "给摇晃的桌腿加垫片",
+  "给分母矩阵对角线加小正数，缓解方向退化",
+  "lstd.py · _filter / dsp"
+ ],
+ "Gram": [
+  2,
+  "Gram Matrix",
+  "格拉姆矩阵",
+  "提前算好常用乘积",
+  "缓存 WᵀW，避免反复展开全部滤波输出",
+  "lstd.py · Branch.gram"
+ ],
+ "DSP": [
+  2,
+  "Discriminative Spatial Patterns",
+  "判别空间模式",
+  "调出最能听出说话人区别的几路混音",
+  "最大化类间差异相对类内变化，本地保留五个方向",
+  "lstd.py · dsp"
+ ],
+ "SAME": [
+  2,
+  "Source Aliasing Matrix Estimation",
+  "源混叠矩阵估计",
+  "估算声源如何传到每支话筒",
+  "为少样本生成辅助训练数据的背景方法",
+  "lstd.py · augment 的思路来源"
+ ],
+ "msSAME": [
+  2,
+  "Multi-Stimulus Source Aliasing Matrix Estimation",
+  "多刺激源混叠矩阵估计",
+  "借相近位置的录音估算传声路线",
+  "本地单轮借多目标拟合映射并扰动残差，作者具体设置待核",
+  "lstd.py · augment"
+ ],
+ "Pearson": [
+  2,
+  "Pearson Correlation · ρ",
+  "皮尔逊相关系数",
+  "把两条曲线缩到同样大小再比起伏",
+  "去均值后的内积除以长度之积，取值 −1 到 1，零方差时需保护",
+  "lstd.py · Branch.correlate"
+ ],
+ "融合": [
+  2,
+  "Linear Fusion",
+  "线性融合",
+  "两份成绩按比例相加",
+  "每个目标用 μ_LT 乘长分加 μ_ST 乘短分，取最高",
+  "lstd.py · LSTD.scores"
+ ],
+ "MCCV": [
+  2,
+  "Monte Carlo Cross-Validation",
+  "蒙特卡洛交叉验证",
+  "多次随机留出模拟考题",
+  "六轮时每类五次训练一次验证，重复 20 次选权",
+  "lstd.py · calibrate"
+ ],
+ "迁移": [
+  2,
+  "Cross-Subject Transfer Learning",
+  "跨被试迁移学习",
+  "拿别人的字帖帮助认新笔迹",
+  "利用他人的训练记录减少新人采集负担，细则待核",
+  "extensions.py · Transfer.fit 接口"
+ ],
+ "校准": [
+  2,
+  "Minimal Calibration",
+  "极少校准",
+  "只让新人试读少数几句",
+  "希望用少量本人标注数据适应个体差异，不保证免训练",
+  "PAPER.md · 迁移部分"
+ ],
+ "基线": [
+  2,
+  "Phase Baseline / Templates",
+  "正交相位模板基线",
+  "用互相垂直的两把尺子量方向",
+  "本地按码元提取 40 Hz 实部和虚部，归一后与类模板比较",
+  "lstd.py · features / Templates"
+ ],
+ "CCA": [
+  2,
+  "Canonical Correlation Analysis",
+  "典型相关分析",
+  "把两组录音各调成一路让它们最像",
+  "常见频率识别可比脑电与正余弦参考，单靠同频参考难区分这些码",
+  "背景对照 · 本地 LSTD 未调用"
+ ],
+ "FBCCA": [
+  2,
+  "Filter Bank Canonical Correlation Analysis",
+  "滤波器组典型相关分析",
+  "分几个音域分别听再合分",
+  "利用多个子带的相关信息，区别于这里的单带处理",
+  "背景对照 · 本地 LSTD 未调用"
+ ],
+ "TDCA": [
+  2,
+  "Task-Discriminant Component Analysis",
+  "任务判别成分分析",
+  "同时看动作和前后几帧",
+  "利用时间与空间信息寻找类别差异，供区分算法思路",
+  "背景对照 · 本地 LSTD 未调用"
+ ],
+ "MLP": [
+  2,
+  "Multilayer Perceptron",
+  "多层感知机",
+  "把输入交给多层处理单元",
+  "融合版额外的神经网络选项，和论文两路融合分开看",
+  "hf160_lab/neural.py · fit / score"
+ ],
+ "模板": [
+  2,
+  "Template",
+  "模板",
+  "多次签名叠出的典型字形",
+  "同类信号求平均，作为新试次匹配的参照",
+  "lstd.py · _train"
+ ],
+ "增广": [
+  2,
+  "Data Augmentation / Residual",
+  "数据增广与残差",
+  "在原录音上换两种背景声",
+  "残差是原信号减拟合值，本地用它构造训练副本",
+  "lstd.py · augment"
+ ],
+ "验证集": [
+  2,
+  "Validation Set / Data Leakage",
+  "验证集与数据泄漏",
+  "模拟考不能偷看期末题",
+  "训练内留出选设置，若同一试次的短窗跨集合会虚高",
+  "lstd.py · calibrate"
+ ],
+ "ITR": [
+  3,
+  "Information Transfer Rate",
+  "信息传输率",
+  "每分钟有效传出多少信息",
+  "由目标数、准确率和周期折算，单位 bits/min",
+  "records.py · itr"
+ ],
+ "SNR": [
+  3,
+  "Signal-to-Noise Ratio",
+  "邻频信噪比",
+  "主唱比旁边的杂音强多少",
+  "刺激时 40 Hz 功率除以六个邻频平均功率后转分贝",
+  "diagnostics.py · assessment"
+ ],
+ "Gain": [
+  3,
+  "Gain over Rest",
+  "相对静息增益",
+  "开唱后同一音高提高多少",
+  "比较刺激与静息的 40 Hz 功率",
+  "diagnostics.py · assessment"
+ ],
+ "dB": [
+  3,
+  "Decibel",
+  "分贝",
+  "用刻度压缩很大的倍数",
+  "功率比取以十为底的对数再乘十，约 3 分贝对应两倍",
+  "diagnostics.py · assessment"
+ ],
+ "PLV": [
+  3,
+  "Phase Locking Value",
+  "相位锁定值",
+  "看一排钟的指针是否同向",
+  "各次相位换成单位箭头，平均后取长度，范围 0 至 1",
+  "diagnostics.py · assessment"
+ ],
+ "重复性": [
+  3,
+  "Time-domain Repeatability",
+  "时域重复性",
+  "多张照片叠起来还清不清晰",
+  "平均波形能量除以平均残差能量，转成分贝",
+  "diagnostics.py · repeat"
+ ],
+ "混淆矩阵": [
+  3,
+  "Confusion Matrix",
+  "混淆矩阵",
+  "逐格登记把谁认成了谁",
+  "行是真值，列是预测，对角线记录答对次数",
+  "records.py · measures"
+ ],
+ "拒识": [
+  3,
+  "Rejection Threshold",
+  "置信拒识门限",
+  "第一名太低或领先太少就弃权",
+  "最高分低于 0.12 或领先小于 0.04 就暂缓，不是概率",
+  "records.py · Keyboard.feed"
+ ],
+ "掉帧率": [
+  3,
+  "Drop Frame Rate",
+  "估计掉帧率",
+  "数一数漏掉多少拍",
+  "估计缺帧数除以已测间隔与缺帧数之和",
+  "records.py · timing_stats / combine_timing"
+ ],
+ "漂移": [
+  3,
+  "Phase Drift",
+  "相位漂移",
+  "两只钟越走越错开",
+  "把交换时刻相对理想时刻的累计偏差折成角度",
+  "stimulus.py · timing_summary"
+ ],
+ "准确率": [
+  3,
+  "Accuracy / Recall",
+  "准确率与召回率",
+  "整卷得分和某题型得分",
+  "全体答对占比为准确率，指定真类中答对占比为该类召回率",
+  "records.py · measures"
+ ],
+ "随机水平": [
+  3,
+  "Chance Level",
+  "随机水平",
+  "闭眼等概率选一个",
+  "M 个等可能目标猜对概率为 1/M，40 个即 2.5%",
+  "records.py · itr"
+ ],
+ "γ": [
+  4,
+  "Gamma · γ",
+  "伽马，包络比例参数",
+  "调音量的旋钮",
+  "取 50，和分母共同控制高斯窗高度",
+  "protocol.py · frames_for"
+ ],
+ "σ": [
+  4,
+  "Sigma · σ",
+  "西格玛，窗宽参数",
+  "控制山包有多宽",
+  "基准 240 Hz 下 20 帧，等时约 83.33 毫秒",
+  "protocol.py · frames_for"
+ ],
+ "π": [
+  4,
+  "Pi · π",
+  "圆周率与弧度",
+  "半圈刻度",
+  "π 约 3.14159，2π 弧度走一圈",
+  "protocol.py · math.pi"
+ ],
+ "b": [
+  4,
+  "Bit value · b",
+  "当前位",
+  "本段的翻面开关",
+  "1−2b 把 0 变成正一、1 变成负一",
+  "protocol.py · int(w[f // chip])"
+ ],
+ "R": [
+  4,
+  "Refresh rate · R",
+  "刷新率",
+  "每秒翻几页",
+  "以赫兹计，每码元帧数为 R/5",
+  "protocol.py · rate"
+ ],
+ "k": [
+  4,
+  "Frame index · k / C",
+  "段内帧号和段长",
+  "每节从零重新点名",
+  "教学记 C 为码元帧数，k 从 0 数到 C−1",
+  "protocol.py · k / chip"
+ ],
+ "z": [
+  4,
+  "Standardized offset · z",
+  "标准化位置",
+  "离中点有几把窗宽",
+  "帧号减中心，换回基准帧再除以 20",
+  "protocol.py · z"
+ ],
+ "g": [
+  4,
+  "Envelope · g / Brightness · L",
+  "包络与亮度",
+  "波形外沿和逐帧灰度",
+  "g 乘在正弦上，L 是 0 至 255 的取整结果",
+  "protocol.py · envelope / frames"
+ ],
+ "sin": [
+  4,
+  "Sine / Cosine / Exponential",
+  "正弦、余弦与指数函数",
+  "看转轮在两条轴的影子",
+  "sin、cos 相差四分之一圈，exp 表示自然指数，用于高斯窗",
+  "protocol.py · frames_for / lstd.py · augment"
+ ],
+ "N": [
+  4,
+  "Number of samples · N",
+  "采样点数",
+  "一句录音的长度",
+  "本地 N 为 1200，作者稿窗式中的 N 需另按上下文理解",
+  "signal_model.py · N"
+ ],
+ "Nt": [
+  4,
+  "Number of training rounds · Nₜ",
+  "训练轮数",
+  "每个字练几遍",
+  "平衡采集时等于每类原始试次数，决定默认权重",
+  "lstd.py · reps"
+ ],
+ "μ": [
+  4,
+  "Mu · μ_LT / μ_ST",
+  "长、短分支权重",
+  "两份成绩的分值比例",
+  "LT 指长码，ST 指短码，默认比为 0.2Nₜ 比 1",
+  "lstd.py · weights，Branch.mu 另指模板"
+ ],
+ "X": [
+  4,
+  "Data matrix · X / y",
+  "信号矩阵与标签",
+  "横向排时间，纵向排话筒",
+  "教学 X 为单次通道乘时间的矩阵，y 给出训练类别",
+  "lstd.py · _train"
+ ],
+ "S": [
+  4,
+  "Signal matrix · S",
+  "模板二阶矩阵",
+  "多次叠加后仍清晰的部分",
+  "通道去均值后，用类平均模板乘自身转置形成分子",
+  "lstd.py · signal"
+ ],
+ "Q": [
+  4,
+  "Total matrix · Q",
+  "总二阶矩阵",
+  "连背景一起算的总量",
+  "每次 X Xᵀ 后跨次平均作分母，含信号也含噪声",
+  "lstd.py · noise"
+ ],
+ "v": [
+  4,
+  "Eigenvector · v",
+  "特征向量",
+  "一列混音旋钮的位置",
+  "每项控制一个输入维度，求解后归一为单位长度",
+  "lstd.py · _filter"
+ ],
+ "λ": [
+  4,
+  "Lambda · Eigenvalue",
+  "拉姆达，特征值",
+  "方向对应的收益比",
+  "方向 v 上分子与分母的比值，取最大的那一个",
+  "lstd.py · eigh"
+ ],
+ "W": [
+  4,
+  "Spatial filter matrix · W",
+  "空间滤波矩阵",
+  "把多套混音方案排成表",
+  "每行一个方向，W 乘信号得到多路投影",
+  "lstd.py · Branch.w"
+ ],
+ "转置": [
+  4,
+  "Transpose · ᵀ / Inner Product",
+  "转置、内积与范数",
+  "横排改竖排，逐项相乘再相加",
+  "ᵀ 交换行列，内积衡量同向性，向量与自身内积开根号得长度",
+  "lstd.py · Branch"
+ ],
+ "协方差": [
+  4,
+  "Covariance / Trace",
+  "协方差与迹",
+  "看两路是否一起涨落",
+  "去均值后乘积求和可作未缩放协方差，迹是方阵对角线之和",
+  "lstd.py · _train / _filter"
+ ],
+ "P": [
+  4,
+  "Probability correct · P",
+  "答对概率",
+  "一百次答对几次",
+  "输入百分数，公式用 0 到 1 的小数",
+  "records.py · itr 的 p"
+ ],
+ "M": [
+  4,
+  "Number of targets · M",
+  "目标总数",
+  "一道题有几个选项",
+  "必须是至少为二的整数，决定随机水平",
+  "records.py · itr 的 n"
+ ],
+ "T": [
+  4,
+  "Time per selection · T",
+  "单次周期",
+  "做一道题花几秒",
+  "60/T 折算每分钟选择次数，右上角的 ᵀ 另指转置",
+  "records.py · itr 的 t"
+ ],
+ "log": [
+  4,
+  "Logarithm · log₂ / log₁₀",
+  "对数",
+  "问底数要乘自己多少次",
+  "log₂ 8 等于 3，计算比特用底数 2，分贝用 10",
+  "records.py · itr / diagnostics.py"
+ ],
+ "B": [
+  4,
+  "Bits per selection · B / bits per minute",
+  "每次信息量与每分钟比特数",
+  "一封信的信息量乘寄信速度",
+  "B 乘 60/T 得 bits/min，属于模型折算",
+  "records.py · itr 中的 h"
+ ],
+ "视觉延迟": [
+  5,
+  "Visual Latency",
+  "视觉延迟",
+  "看到发令枪后才起跑",
+  "从出光到神经响应的延时，本地初值 80 ms，需个体校准",
+  "sync_eeg.py · visual_ms"
+ ],
+ "显示延迟": [
+  5,
+  "Display Latency",
+  "显示延迟",
+  "按下开关到灯亮的间隔",
+  "软件交换到真实出光的差，本地初值 0 ms 仅占位",
+  "sync_eeg.py · screen_ms"
+ ],
+ "eego": [
+  5,
+  "eego",
+  "本地脑电设备系列",
+  "这套程序接入的录音机",
+  "本地工作台提供九通道流，设备名按原写法保留",
+  "LAB.md · 采集与单目标"
+ ],
+ "Neuroscan": [
+  5,
+  "Neuroscan",
+  "论文脑电采集系统",
+  "作者实验用的录音设备",
+  "记录提到硬件直流至 200 Hz、50 Hz 陷波",
+  "LAB.md · 采集与单目标"
+ ],
+ "10-10": [
+  5,
+  "International 10–10 System",
+  "国际电极定位系统",
+  "头皮经纬网",
+  "P 顶、O 枕、PO 顶枕，奇左偶右，z 中线",
+  "signal_model.py · CHANNELS"
+ ],
+ "电极": [
+  5,
+  "Electrode / Channel / Reference",
+  "电极、通道与参考",
+  "测高度先定海平面",
+  "电极接触头皮，每通道记录相对参考的电位，须按帽型核对",
+  "LAB.md · 采集"
+ ],
+ "µV": [
+  5,
+  "Microvolt",
+  "微伏",
+  "电压的小刻度",
+  "一微伏是百万分之一伏，坏道门限使用这个单位",
+  "signal_model.py · validate"
+ ],
+ "阻抗": [
+  5,
+  "Impedance · kΩ",
+  "阻抗与千欧",
+  "电极接触处的通行阻力",
+  "一千欧为一千欧姆，论文条件低于 10 千欧",
+  "LAB.md · 采集"
+ ],
+ "DC": [
+  5,
+  "Direct Current",
+  "直流",
+  "不随时间起伏的底色",
+  "硬件频带下端记为 DC，包含极低频成分",
+  "LAB.md · 采集"
+ ],
+ "ANGLE": [
+  5,
+  "Almost Native Graphics Layer Engine",
+  "图形接口转换层",
+  "替绘图指令做翻译",
+  "本地主屏黑屏短测使用的呈现路径",
+  "REPORT.md · 显示与同步"
+ ],
+ "OpenGL": [
+  5,
+  "Desktop Open Graphics Library",
+  "桌面图形接口",
+  "另一条递交画面的通道",
+  "与 ANGLE 对照软件交换时序，结果受机器和驱动影响",
+  "REPORT.md · 显示与同步"
+ ],
+ "Qt": [
+  5,
+  "Qt / PyQt",
+  "图形界面框架与其 Python 绑定",
+  "搭窗口和传消息的工具箱",
+  "承载实验窗口和交换通知",
+  "stimulus.py · Live"
+ ],
+ "frameSwapped": [
+  5,
+  "Frame Swapped",
+  "帧交换完成信号",
+  "收到递交画面的回执",
+  "用于确定软件零点，实际出光仍需传感器",
+  "stimulus.py · Live.swapped"
+ ],
+ "VRR": [
+  5,
+  "Variable Refresh Rate",
+  "可变刷新率",
+  "翻页速度会变",
+  "本地指南要求固定刷新以核对每帧时长",
+  "LAB.md · 部署"
+ ],
+ "HDR": [
+  5,
+  "High Dynamic Range",
+  "高动态范围",
+  "显示器重新分配明暗层次",
+  "可改变灰度与实际亮度关系，指南要求关闭",
+  "LAB.md · 部署"
+ ],
+ "Trigger": [
+  5,
+  "Trigger",
+  "硬件触发标记",
+  "给两段录音同时打拍板",
+  "同一采集流的绝对采样索引可替换软件估计",
+  "extensions.py · TimingBridge.mark"
+ ],
+ "光电": [
+  5,
+  "Photodiode",
+  "光电二极管",
+  "给屏幕放一只测光眼",
+  "把出光转换成可记录信号，检查延迟、极性和相位",
+  "optical.py · analyze"
+ ],
+ "perf_counter": [
+  5,
+  "Performance Counter",
+  "高精度单调计时器",
+  "只看时间差的秒表",
+  "记录软件事件秒数，配合累计样本索引映射时钟",
+  "sync_eeg.py · Stream.push"
+ ],
+ "抖动": [
+  5,
+  "Jitter · P10 / P90",
+  "抖动与百分位数",
+  "看一队人中间八成相隔多远",
+  "偏移从小到大取第 10、90 百分位，两者差衡量到达波动",
+  "sync_eeg.py · Clock.index"
+ ],
+ "USB": [
+  5,
+  "Universal Serial Bus",
+  "通用串行总线",
+  "分批送来样本的运输线",
+  "到达时间含缓冲排队，固定传输延迟需另校准",
+  "sync_eeg.py · buffer_ms"
+ ],
+ "帧": [
+  5,
+  "Frame / Pixel",
+  "帧与像素",
+  "一张画面和组成它的小格",
+  "刷新一次送一帧，方块边长按像素计",
+  "stimulus.py · paint"
+ ],
+ "Pz": [
+  5,
+  "Parietal · z",
+  "顶区中线电极",
+  "九支话筒中排第 1 的一支",
+  "P 表示顶区，z 表示中线。在更靠前的位置对照后部响应，权重从训练学习",
+  "signal_model.py · CHANNELS[0] = PZ"
+ ],
+ "PO5": [
+  5,
+  "Parieto-occipital · 5",
+  "顶枕区左侧电极",
+  "九支话筒中排第 2 的一支",
+  "PO 表示顶枕区，5 表示左侧。补充比 PO3 更外侧的视角，权重从训练学习",
+  "signal_model.py · CHANNELS[1] = PO5"
+ ],
+ "PO3": [
+  5,
+  "Parieto-occipital · 3",
+  "顶枕区左侧电极",
+  "九支话筒中排第 3 的一支",
+  "PO 表示顶枕区，3 表示左侧。与 PO4 成对观察左右差异，权重从训练学习",
+  "signal_model.py · CHANNELS[2] = PO3"
+ ],
+ "POz": [
+  5,
+  "Parieto-occipital · z",
+  "顶枕区中线电极",
+  "九支话筒中排第 4 的一支",
+  "PO 表示顶枕区，z 表示中线。串起 Pz 与 Oz 的中线变化，权重从训练学习",
+  "signal_model.py · CHANNELS[3] = POZ"
+ ],
+ "PO4": [
+  5,
+  "Parieto-occipital · 4",
+  "顶枕区右侧电极",
+  "九支话筒中排第 5 的一支",
+  "PO 表示顶枕区，4 表示右侧。与 PO3 一起记录顶枕分布，权重从训练学习",
+  "signal_model.py · CHANNELS[4] = PO4"
+ ],
+ "PO6": [
+  5,
+  "Parieto-occipital · 6",
+  "顶枕区右侧电极",
+  "九支话筒中排第 6 的一支",
+  "PO 表示顶枕区，6 表示右侧。比 PO4 更靠外，补充右侧覆盖，权重从训练学习",
+  "signal_model.py · CHANNELS[5] = PO6"
+ ],
+ "O1": [
+  5,
+  "Occipital · 1",
+  "枕区左侧电极",
+  "九支话筒中排第 7 的一支",
+  "O 表示枕区，1 表示左侧。和 Oz、O2 一起参与延迟扫描，权重从训练学习",
+  "signal_model.py · CHANNELS[6] = O1"
+ ],
+ "Oz": [
+  5,
+  "Occipital · z",
+  "枕区中线电极",
+  "九支话筒中排第 8 的一支",
+  "O 表示枕区，z 表示中线。与两侧枕区通道一起估计延迟，权重从训练学习",
+  "signal_model.py · CHANNELS[7] = OZ"
+ ],
+ "O2": [
+  5,
+  "Occipital · 2",
+  "枕区右侧电极",
+  "九支话筒中排第 9 的一支",
+  "O 表示枕区，2 表示右侧。和左侧 O1 一起补充枕区采样，权重从训练学习",
+  "signal_model.py · CHANNELS[8] = O2"
+ ],
+ "IEEE": [
+  6,
+  "Institute of Electrical and Electronics Engineers",
+  "电气与电子工程师协会",
+  "期刊背后的出版机构",
+  "定位本文的期刊体系",
+  "PAPER.md · 稿件记录"
+ ],
+ "JBHI": [
+  6,
+  "IEEE Journal of Biomedical and Health Informatics",
+  "IEEE 生物医学与健康信息学期刊",
+  "论文所在的书架",
+  "本文发表期刊，年份 2026",
+  "用户提供的题录与 PAPER.md"
+ ],
+ "DOI": [
+  6,
+  "Digital Object Identifier",
+  "数字对象标识符",
+  "论文固定的门牌号",
+  "本文为 10.1109/JBHI.2026.3757399",
+  "PAPER.md · 首段"
+ ],
+ "SHA-256": [
+  6,
+  "Secure Hash Algorithm 256-bit",
+  "256 位安全散列摘要",
+  "文件指纹",
+  "用于辨认已核对稿件版本，此页未重新取得原件",
+  "PAPER.md · 首段"
+ ],
+ "PDF": [
+  6,
+  "Portable Document Format",
+  "便携式文档格式",
+  "保留页码的电子纸",
+  "原 14 页作者稿未随本页提供，页码按记录引用",
+  "PAPER.md"
+ ],
+ "GitHub": [
+  6,
+  "GitHub · BrynhildrW",
+  "代码托管平台与作者账号",
+  "放代码和笔记的公开书架",
+  "CodeWords-LSTD 为论文仓库，SSVEP_algorithms 有 TRCA 笔记",
+  "PAPER.md · 首段"
+ ],
+ "Table": [
+  6,
+  "Supplementary Table S.I",
+  "补充表 S.I",
+  "缺失的原始对照清单",
+  "当前无法逐字符核对作者码表",
+  "PAPER.md · 第 1 至 2 页"
+ ],
+ "团队": [
+  6,
+  "Tianjin University",
+  "天津大学脑机接口团队",
+  "沿研究团队找到这篇工作",
+  "按所给题录介绍研究背景，不推断个人单位或分工",
+  "用户提供的作者信息"
+ ],
+ "BCI_HF160": [
+  6,
+  "BCI_HF160",
+  "本地独立版目录",
+  "这堂课的代码底本",
+  "独立实现含实验、算法与核对记录",
+  "BCI_HF160"
+ ],
+ "hf160_lab": [
+  6,
+  "hf160_lab",
+  "融合版实验模块",
+  "装进工作台的同一套实验",
+  "码表相同，首选刷新率和额外评分分支有差别",
+  "BCI_Fusion_20261226/Workbench/timeflux_eego-master/hf160_lab"
+ ],
+ "Python": [
+  6,
+  "Python · .py",
+  "编程语言与源文件",
+  "程序的书写语言",
+  "下面的 .py 文件承载本地实现，网页运行无需安装",
+  "BCI_HF160"
+ ],
+ "CSV": [
+  6,
+  "Comma-Separated Values",
+  "逗号分隔表格",
+  "用逗号画列线的表",
+  "码字按文本保存，不能吞掉开头的零",
+  "codewords.csv"
+ ],
+ "MD": [
+  6,
+  "Markdown · .md",
+  "轻量标记文档",
+  "用纯文字记标题和表格的笔记",
+  "记录论文出处、操作条件和历史测试",
+  "PAPER.md / LAB.md / REPORT.md"
+ ],
+ "Qiaoyi Wu": [
+  6,
+  "Qiaoyi Wu",
+  "第一作者",
+  "题名页署名栏的第 1 位",
+  "第一作者，所给账号为 BrynhildrW",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "Haiqing Yu": [
+  6,
+  "Haiqing Yu",
+  "第二位署名作者",
+  "题名页署名栏的第 2 位",
+  "按所给题录署名，未据此推断具体实验分工",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "Yongzhi Huang": [
+  6,
+  "Yongzhi Huang",
+  "第三位署名作者",
+  "题名页署名栏的第 3 位",
+  "按所给题录署名，未据此推断具体实验分工",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "Tzyy-Ping Jung": [
+  6,
+  "Tzyy-Ping Jung",
+  "钟子平",
+  "题名页署名栏的第 4 位",
+  "按所给题录署名，未据此推断具体实验分工",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "Minpeng Xu": [
+  6,
+  "Minpeng Xu",
+  "许敏鹏",
+  "题名页署名栏的第 5 位",
+  "按所给题录署名，未据此推断具体实验分工",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "Dong Ming": [
+  6,
+  "Dong Ming",
+  "明东",
+  "题名页署名栏的第 6 位",
+  "按所给题录署名，未据此推断具体实验分工",
+  "用户提供的题录 · PAPER.md 的 DOI 定位"
+ ],
+ "protocol.py": [
+  6,
+  "protocol.py",
+  "刺激协议",
+  "节拍和座位表",
+  "codes 生成码表，frames_for 算逐帧亮度",
+  "BCI_HF160/protocol.py"
+ ],
+ "codewords.csv": [
+  6,
+  "codewords.csv",
+  "字符码表",
+  "座位名单",
+  "按编号、行、列、符号和码字记录四十格",
+  "BCI_HF160/codewords.csv"
+ ],
+ "stimulus.py": [
+  6,
+  "stimulus.py",
+  "刺激绘制",
+  "把乐谱画上屏幕",
+  "paint 绘图，Live 接收交换信号",
+  "BCI_HF160/stimulus.py"
+ ],
+ "sync_eeg.py": [
+  6,
+  "sync_eeg.py",
+  "脑电同步",
+  "校对两只秒表",
+  "Clock.index 估时钟，Stream.mark 定起点，Stream.read 切片",
+  "BCI_HF160/sync_eeg.py"
+ ],
+ "signal_model.py": [
+  6,
+  "signal_model.py",
+  "信号模型",
+  "练习用录音室",
+  "validate 查形状和坏道，simulate 合成含延迟和噪声的记录",
+  "BCI_HF160/signal_model.py"
+ ],
+ "diagnostics.py": [
+  6,
+  "diagnostics.py",
+  "单目标诊断",
+  "正式听写前试麦",
+  "assessment 对比成对静息和刺激数据",
+  "BCI_HF160/diagnostics.py"
+ ],
+ "lstd.py": [
+  6,
+  "lstd.py",
+  "联合解码器",
+  "长短句阅卷处",
+  "LSTD.fit 训练，scores 打分，predict 取最高项",
+  "BCI_HF160/lstd.py"
+ ],
+ "records.py": [
+  6,
+  "records.py",
+  "记录与评价",
+  "每次实验的账本",
+  "Run 管理试次，measures 统计指标，Keyboard 处理自由输入",
+  "BCI_HF160/records.py"
+ ],
+ "offline.py": [
+  6,
+  "offline.py",
+  "离线复查",
+  "重放原录音",
+  "replay 回放，retrain 重训，calibrate 用完整训练集估延迟",
+  "BCI_HF160/offline.py"
+ ],
+ "optical.py": [
+  6,
+  "optical.py",
+  "出光核查",
+  "用测光记录对表",
+  "analyze 扫描 0 至 80 毫秒候选延迟，仍需人工复核",
+  "BCI_HF160/optical.py"
+ ],
+ "lab.py": [
+  6,
+  "lab.py",
+  "实验窗口",
+  "现场操作台",
+  "Lab 组织选择、采集与测试流程",
+  "BCI_HF160/lab.py"
+ ],
+ "extensions.py": [
+  6,
+  "extensions.py",
+  "扩展接口",
+  "画好插座的位置",
+  "Transfer 只约定训练入口，TimingBridge 约定标记与光电接口",
+  "BCI_HF160/extensions.py"
+ ],
+ "PAPER.md": [
+  6,
+  "PAPER.md",
+  "论文核对记录",
+  "页码索引",
+  "区分作者稿约定、本地选择和待核细节",
+  "BCI_HF160/PAPER.md"
+ ],
+ "LAB.md": [
+  6,
+  "LAB.md",
+  "现场指南",
+  "实验操作手册",
+  "记载设备条件、时序和暂定排障门限",
+  "BCI_HF160/LAB.md"
+ ],
+ "REPORT.md": [
+  6,
+  "REPORT.md",
+  "本地测试报告",
+  "历史成绩单",
+  "区分合成压力测试、软件交换和待验证项目",
+  "BCI_HF160/REPORT.md"
+ ],
+ "neural.py": [
+  6,
+  "neural.py",
+  "融合版神经网络",
+  "另请一位阅卷人",
+  "提供额外 MLP 的训练和评分，独立版没有此文件",
+  "hf160_lab/neural.py"
+ ],
+ "frames_for": [
+  6,
+  "frames_for",
+  "逐帧亮度",
+  "给每一页填灰度",
+  "按刷新率和码字返回帧乘目标的亮度表",
+  "protocol.py · frames_for"
+ ],
+ "codes": [
+  6,
+  "codes",
+  "生成码字",
+  "挑出一组口令",
+  "从六位串构造并排序 40 个码",
+  "protocol.py · codes"
+ ],
+ "audit": [
+  6,
+  "audit",
+  "码表审计",
+  "给座位表点人数",
+  "统计互异数、最小距离、近邻数、各列和短码计数",
+  "protocol.py · audit"
+ ],
+ "RATE": [
+  6,
+  "RATE",
+  "名义刷新率常量",
+  "预设档位",
+  "两版本为 160 和 320，运行时还要核对显示设备",
+  "protocol.py · RATE"
+ ],
+ "_nearby": [
+  6,
+  "_nearby",
+  "空间近邻",
+  "按座位排队",
+  "按布局计算距离平方，稳定排序取至多五个，含自身",
+  "lstd.py · _nearby"
+ ],
+ "preprocess": [
+  6,
+  "preprocess",
+  "预处理",
+  "给每句录音单独去杂音",
+  "将时间维移至末端，镜像延拓并滤波",
+  "lstd.py · preprocess"
+ ],
+ "LSTD.fit": [
+  6,
+  "LSTD.fit",
+  "训练入口",
+  "拿练习册制作答案模板",
+  "检查各类等量，训练基线，预处理、选权并重训两路",
+  "lstd.py · LSTD.fit"
+ ],
+ "branches": [
+  6,
+  "branches",
+  "训练两分支",
+  "同一份材料分两组阅卷",
+  "必要时增强，再投影并分别训练长码和短码",
+  "lstd.py · branches"
+ ],
+ "augment": [
+  6,
+  "augment",
+  "训练增广",
+  "给录音换两份背景",
+  "按邻域拟合重建并加减移位残差",
+  "lstd.py · augment"
+ ],
+ "dsp": [
+  6,
+  "dsp",
+  "拟合投影",
+  "把九路调成五路",
+  "从训练信号和标签估计判别方向",
+  "lstd.py · dsp"
+ ],
+ "_train": [
+  6,
+  "_train",
+  "训练模板和方向",
+  "每组做一张样板",
+  "按类去时间均值后汇总模板和二阶矩阵，返回模板、方向与类标",
+  "lstd.py · _train"
+ ],
+ "_filter": [
+  6,
+  "_filter",
+  "求空间方向",
+  "选择最佳混音配方",
+  "正则化后求最大广义特征向量并归一",
+  "lstd.py · _filter"
+ ],
+ "indices": [
+  6,
+  "indices",
+  "短码查表",
+  "给短语编书签",
+  "将每条长码变为三个四位二进制整数",
+  "lstd.py · indices"
+ ],
+ "coefficients": [
+  6,
+  "coefficients",
+  "计算两路得分",
+  "把三票记在对应候选下",
+  "先投影，长路算整段相关，短路按桶查表平均",
+  "lstd.py · coefficients"
+ ],
+ "Branch.correlate": [
+  6,
+  "Branch.correlate",
+  "相关计算",
+  "用预先算好的尺子比形状",
+  "输入一批投影信号，输出各模板的相关分数",
+  "lstd.py · Branch.correlate"
+ ],
+ "LSTD.scores": [
+  6,
+  "LSTD.scores",
+  "评分",
+  "列出三张成绩单",
+  "校验并处理新试次，返回长、短、融合向量",
+  "lstd.py · LSTD.scores"
+ ],
+ "predict": [
+  6,
+  "predict",
+  "预测",
+  "找最高分座位",
+  "LSTD.predict 返回融合分数最大项的零起始索引",
+  "lstd.py · predict"
+ ],
+ "calibrate": [
+  6,
+  "calibrate",
+  "训练内选权",
+  "用模拟考选评分比例",
+  "从带标签训练数据划分验证集，返回权重和每次最优记录",
+  "lstd.py · calibrate"
+ ],
+ "features": [
+  6,
+  "features",
+  "提取相位特征",
+  "把六个音节写成坐标",
+  "按复数核提取正交分量并归一供相位基线使用",
+  "lstd.py · features"
+ ],
+ "validate": [
+  6,
+  "validate",
+  "检查试次",
+  "录音前后查破音",
+  "检查 1200 × 9、有限值和坏道",
+  "signal_model.py · validate"
+ ],
+ "simulate": [
+  6,
+  "simulate",
+  "合成数据",
+  "给听写程序出模拟题",
+  "按已知目标和噪声参数生成压力测试数据，禁用于自由识别",
+  "signal_model.py · simulate"
+ ],
+ "Clock.index": [
+  6,
+  "Clock.index",
+  "时钟映射",
+  "把秒表读数换成页码",
+  "输入事件秒数和缓冲补偿，返回样本索引与抖动",
+  "sync_eeg.py · Clock.index"
+ ],
+ "Stream.mark": [
+  6,
+  "Stream.mark",
+  "标记起点",
+  "在录音上插书签",
+  "确定基准和加延迟后的起止索引",
+  "sync_eeg.py · Stream.mark"
+ ],
+ "Stream.read": [
+  6,
+  "Stream.read",
+  "读取片段",
+  "按书签剪录音",
+  "等样本到齐后返回对齐段及更宽原始段",
+  "sync_eeg.py · Stream.read"
+ ],
+ "delay_scan": [
+  6,
+  "delay_scan",
+  "延迟扫描",
+  "前后移尺找最合拍的位置",
+  "遍历校准延迟，返回匹配峰位置和各候选分数",
+  "sync_eeg.py · delay_scan"
+ ],
+ "assessment": [
+  6,
+  "assessment",
+  "成对诊断",
+  "试麦打分",
+  "输入静息和刺激试次，返回逐通道指标及提示",
+  "diagnostics.py · assessment"
+ ],
+ "Transfer": [
+  6,
+  "Transfer",
+  "迁移协议",
+  "预留的插槽",
+  "fit(training_subjects, local_calibration) 只描述接口",
+  "extensions.py · Transfer"
+ ],
+ "TimingBridge": [
+  6,
+  "TimingBridge",
+  "同步桥接口",
+  "统一打拍板",
+  "mark 返回同一流中的采样索引，photodiode 预留光电数据",
+  "extensions.py · TimingBridge"
+ ],
+ "Keyboard.feed": [
+  6,
+  "Keyboard.feed",
+  "自由键盘判决",
+  "按键前再确认一次",
+  "收 40 个分数，依次处理拒识、冷却、防连击和二次确认",
+  "records.py · Keyboard.feed"
+ ],
+ "itr": [
+  6,
+  "itr",
+  "速率计算",
+  "把单次折成每分钟",
+  "输入目标数、准确率小数与周期秒数，按本地规则算信息传输率",
+  "records.py · itr"
+ ],
+ "measures": [
+  6,
+  "measures",
+  "指定测试统计",
+  "按科目汇总答卷",
+  "按真实类别与预测统计混淆、召回和不同周期的速率",
+  "records.py · measures"
+ ],
+ "摩斯电码": [
+  0,
+  "Morse Code",
+  "摩斯电码",
+  "靠点和划传递字母",
+  "用来类比一串口令，本文码元时长相同，编码规则不同",
+  "导读类比 · protocol.py"
+ ],
+ "范式": [
+  0,
+  "Paradigm",
+  "实验范式",
+  "规定一次听写怎么出题和收卷",
+  "包含目标排布、刺激编码、注视任务和时间安排",
+  "PAPER.md · 图 1"
+ ],
+ "二进制": [
+  0,
+  "Binary / Most significant bit",
+  "二进制与最高位",
+  "每往左一格面值翻倍",
+  "四位从左到右对应 8、4、2、1，1010 对应桶 10",
+  "lstd.py · indices"
+ ],
+ "周期": [
+  0,
+  "Period / Frequency",
+  "周期与频率",
+  "转一圈多久和每秒转几圈",
+  "周期秒数是赫兹数的倒数，40 Hz 对应 1/40 秒",
+  "protocol.py · frames_for"
+ ],
+ "幅值": [
+  1,
+  "Amplitude / Envelope",
+  "振幅与包络",
+  "看波浪有多高及浪尖的外轮廓",
+  "载波离中线的最大偏离随包络变化，决定灰度变化幅度",
+  "protocol.py · amp / envelope"
+ ],
+ "功率": [
+  1,
+  "Power / Energy",
+  "功率与能量",
+  "比较声音强弱和一段声音的总量",
+  "这里用频谱幅值平方比较功率，用各采样值平方和比较时域能量",
+  "diagnostics.py · assessment"
+ ],
+ "频谱泄漏": [
+  1,
+  "Spectral Leakage / Zero Padding",
+  "频谱泄漏与补零",
+  "截断一声长音后旁边的音高也有了读数",
+  "加窗减弱边缘截断影响，补零只让频率网格更密",
+  "diagnostics.py · spectrum"
+ ],
+ "复数": [
+  1,
+  "Complex Number / Real and Imaginary Parts",
+  "复数、实部与虚部",
+  "用平面上两条轴标一支箭头",
+  "实部与虚部表示两个垂直方向的分量，长度代表模，方向代表相位",
+  "lstd.py · features"
+ ],
+ "时间轴": [
+  1,
+  "Time Domain / Frequency Domain",
+  "时域与频域",
+  "看演奏过程和看各音高的强度",
+  "前者按时刻排值，后者按频率排分量",
+  "diagnostics.py · assessment"
+ ],
+ "分类": [
+  2,
+  "Classification / Label",
+  "分类、标签与候选",
+  "从四十张姓名牌中找一张",
+  "标签是已知目标的编号，每个可选字符是一个候选类",
+  "lstd.py · LSTD.fit"
+ ],
+ "训练": [
+  2,
+  "Training / Inference",
+  "训练与推理",
+  "先做例题学规律，再独立解题",
+  "训练从有标签试次估计模板和权重，预测只输入新脑电",
+  "lstd.py · LSTD.fit / predict"
+ ],
+ "归一化": [
+  2,
+  "Normalization",
+  "归一化",
+  "把不同大小的照片调到同一尺寸",
+  "向量可除以长度，默认融合权重则同除以最大分量",
+  "lstd.py · _filter / calibrate"
+ ],
+ "投影": [
+  2,
+  "Projection",
+  "投影",
+  "看物体在一根轴上的影子",
+  "用一个方向和各通道瞬时值相乘求和得到一路信号",
+  "lstd.py · proj"
+ ],
+ "深度学习": [
+  2,
+  "Deep Learning / Neural Network",
+  "深度学习与神经网络",
+  "逐层加工输入再输出答案",
+  "用多层可学习单元表征数据，便于理解 LSTM、MLP 与相关解码的区别",
+  "仅作背景 · 融合版 neural.py"
+ ],
+ "滤波器组": [
+  2,
+  "Filter Bank / Sub-band",
+  "滤波器组与子带",
+  "给同一段录音配几副不同的耳机",
+  "每个滤波器保留一段频率，辅助理解 FBCCA",
+  "背景对照 · lstd.py 只用一组带通系数"
+ ],
+ "分层": [
+  3,
+  "Stratified Split / Fold",
+  "分层划分与验证折",
+  "各班按相同比例抽人考试",
+  "每类各留一次，某次划分下训练部分与验证部分共同形成一轮评估",
+  "lstd.py · calibrate"
+ ],
+ "门限": [
+  3,
+  "Threshold",
+  "门限",
+  "跨过某条线才进入下一步",
+  "初筛用严格大于，拒识检查用严格小于，等号处理有区别",
+  "diagnostics.py · assessment / records.py · Keyboard.feed"
+ ],
+ "矩阵": [
+  4,
+  "Matrix / Vector / Scalar",
+  "矩阵、向量与标量",
+  "表格、一行数字和单个数",
+  "矩阵乘法让左表每行与右表每列逐项相乘再相加，内侧维数要相等",
+  "lstd.py · @ 运算"
+ ],
+ "x": [
+  4,
+  "Sample column · x / a",
+  "两列瞬时信号",
+  "在同一刻分别抄下试卷和答案",
+  "教学推导 x 取待测信号一列，a 取模板一列，函数局部变量随上下文变化",
+  "lstd.py · Branch.correlate 的数学解释"
+ ],
+ "Tc": [
+  4,
+  "Chip Duration · T_c",
+  "码元时长",
+  "一个音节占多久",
+  "0.2 秒乘以屏幕刷新率即单码元帧数",
+  "protocol.py · CHIP_MS"
+ ],
+ "round": [
+  4,
+  "Rounding / Square Root",
+  "取整与平方根",
+  "取最近刻度和由面积反推边长",
+  "round 取最近整数，恰在中点取偶数。√ 求非负平方根",
+  "protocol.py · frames_for"
+ ],
+ "时钟": [
+  5,
+  "Clock Mapping / Buffer",
+  "时钟映射与缓冲",
+  "给两台快慢不同的设备对表",
+  "缓冲暂存成批样本，时钟映射把软件时间换成采样编号",
+  "sync_eeg.py · Clock"
+ ],
+ "灰度": [
+  5,
+  "Grayscale Level",
+  "灰度值",
+  "给像素写下明暗刻度",
+  "0 到 255 是软件给出的等级，实际光强要测量",
+  "protocol.py · frames_for"
+ ],
+ "导联": [
+  5,
+  "Lead / Ground",
+  "导联与地电极",
+  "一条测量线路和共用的稳定端",
+  "导联描述如何记录电位差，地和参考的接法要依设备分别核对",
+  "LAB.md · 采集与单目标"
+ ],
+ "作者仓库": [
+  6,
+  "CodeWords-LSTD",
+  "论文代码仓库名",
+  "作者给读者留的资料地址",
+  "核对记录中仍标即将发布，不能据此推断后续发布状态",
+  "PAPER.md · 首段"
+ ],
+ "笔记": [
+  6,
+  "SSVEP_algorithms",
+  "作者算法笔记仓库",
+  "一本可供对照的讲义",
+  "提供 TRCA 方法背景，不能代替本论文实现",
+  "PAPER.md · 首段"
+ ],
+ "np.hanning": [
+  6,
+  "NumPy · hanning",
+  "数值计算库的汉宁窗函数",
+  "生成一排两端轻的权重",
+  "np 是 NumPy 的代码别名，本处生成长度 1200 的窗",
+  "diagnostics.py · spectrum"
+ ],
+ "fftconvolve": [
+  6,
+  "Fast Fourier Transform Convolution",
+  "快速傅里叶卷积",
+  "先拆成音高再做对应运算",
+  "用频域运算加速逐段卷积，只保留完整重叠的输出",
+  "lstd.py · preprocess"
+ ],
+ "eigh": [
+  6,
+  "Symmetric Generalized Eigensolver",
+  "实对称广义特征值求解器",
+  "从可行方向里找比值最大的方向",
+  "给定两张实对称矩阵，返回特征值和对应方向",
+  "lstd.py · _filter / dsp"
+ ],
+ "Branch.mu": [
+  6,
+  "Branch template means",
+  "分支模板均值",
+  "各类的标准录音",
+  "mu 在此对象内保存各类平均信号，融合权重则存在模型的 weights 字段",
+  "lstd.py · Branch"
+ ],
+ "weights": [
+  6,
+  "Fusion weights",
+  "融合权重字段",
+  "存放两份卷子的评分比例",
+  "顺序为长码、短码，使用默认或训练内验证选出的权重",
+  "lstd.py · LSTD.weights"
+ ],
+ "Timing": [
+  6,
+  "Timing summary",
+  "交换时序汇总",
+  "对着节拍表找漏拍",
+  "根据交换时间记录检查缺帧与相位偏差",
+  "stimulus.py · timing_summary"
+ ]
+}</script>
+<script type="application/json" id="codes">[["1","1","1","A","000001"],["2","1","2","F","111110"],["3","1","3","K","101000"],["4","1","4","P","010111"],["5","1","5","U","111011"],["6","1","6","Z","111101"],["7","1","7","4","000100"],["8","1","8","9","000010"],["9","2","1","B","110010"],["10","2","2","G","110100"],["11","2","3","L","001101"],["12","2","4","Q","001011"],["13","2","5","V","101100"],["14","2","6","0","100101"],["15","2","7","5","100110"],["16","2","8","+","101111"],["17","3","1","C","111010"],["18","3","2","H","101010"],["19","3","3","M","000011"],["20","3","4","R","010000"],["21","3","5","W","011100"],["22","3","6","1","001110"],["23","3","7","6","101110"],["24","3","8","-","001000"],["25","4","1","D","010110"],["26","4","2","I","011001"],["27","4","3","N","111000"],["28","4","4","S","010001"],["29","4","5","X","010101"],["30","4","6","2","101001"],["31","4","7","7","010011"],["32","4","8","*","110111"],["33","5","1","E","000111"],["34","5","2","J","000101"],["35","5","3","O","110001"],["36","5","4","T","100000"],["37","5","5","Y","100011"],["38","5","6","3","011111"],["39","5","7","8","011010"],["40","5","8","/","111100"]]</script>
+<script type="application/json" id="samples">{"100":[[128,128],[172,83],[47,208],[217,38],[67,188],[127,128],[196,59],[12,243],[246,9],[53,202],[127,128],[201,54],[12,243],[238,17],[63,192],[127,128],[183,72],[47,208],[199,56],[88,167]],"160":[[128,128],[198,57],[128,127],[46,209],[127,128],[221,34],[128,127],[24,231],[127,128],[240,15],[128,127],[7,248],[127,128],[252,3],[128,127],[0,255],[127,128],[254,1],[128,127],[5,250],[127,128],[244,11],[127,128],[19,236],[127,128],[226,29],[128,127],[40,215],[127,128],[204,51],[128,127],[63,192]],"240":[[128,128],[186,69],[189,66],[128,127],[59,196],[56,199],[127,128],[206,49],[209,46],[128,127],[40,215],[37,218],[127,128],[223,32],[226,29],[128,127],[25,230],[23,232],[127,128],[235,20],[236,19],[128,127],[18,237],[17,238],[127,128],[237,18],[237,18],[128,127],[20,235],[21,234],[127,128],[230,25],[228,27],[128,127],[32,223],[34,221],[127,128],[215,40],[212,43],[128,127],[49,206],[52,203],[127,128],[196,59],[193,62],[128,127],[69,186],[72,183]],"320":[[128,128],[174,81],[196,59],[178,77],[128,127],[73,182],[47,208],[69,186],[127,128],[190,65],[219,36],[194,61],[128,127],[57,198],[25,230],[53,202],[127,128],[205,50],[239,16],[208,47],[128,127],[44,211],[8,247],[42,213],[127,128],[215,40],[252,3],[216,39],[128,127],[38,217],[1,254],[38,217],[127,128],[217,38],[254,1],[217,38],[128,127],[39,216],[4,251],[41,214],[127,128],[212,43],[245,10],[209,46],[127,128],[48,207],[18,237],[52,203],[127,128],[200,55],[227,28],[196,59],[128,127],[63,192],[38,217],[67,188],[127,128],[184,71],[205,50],[180,75],[128,127],[79,176],[61,194],[83,172]]}</script>
+<script type="application/json" id="fileNames">["protocol.py","codewords.csv","stimulus.py","sync_eeg.py","signal_model.py","diagnostics.py","lstd.py","records.py","offline.py","optical.py","lab.py","extensions.py","PAPER.md","LAB.md","REPORT.md","neural.py"]</script>
+<script type="application/json" id="electrodes">["Pz","PO5","PO3","POz","PO4","PO6","O1","Oz","O2"]</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),read=id=>JSON.parse($(id).textContent);
+const dict=read('terms'),rows=read('codes'),frames=read('samples'),names=Object.keys(dict),cats=['范式与编码','信号处理与滤波','解码与算法','评估与指标','数学符号与变量','硬件、电极与工程','作者、期刊与本地文件'];
+const term=(k,s=k)=>'<button class="term" data-term="'+k+'">'+s+'</button>',seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const chapters=['30 秒看懂论文','高频与码字编码','采集与同步','长短码联合解码','迁移与评估','论文与本地代码','名词百科字典','互动自测'];
+document.querySelector('nav').innerHTML=chapters.map((v,i)=>'<a href="#c'+i+'"><b>0'+i+'</b>'+v+'</a>').join('');
+function progress(){
+ let i=all('section').filter(s=>s.getBoundingClientRect().top<130).length-1;
+ let p=Math.min(100,Math.round(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+ i=p===100?7:Math.max(i,0);$('now').textContent=chapters[i];$('pct').textContent=p+'%';$('meter').style.width=p+'%';
+ all('nav a').forEach((a,j)=>a.classList.toggle('here',i===j));
+}
+addEventListener('scroll',progress,{passive:true});
+$('menu').onclick=()=>document.querySelector('aside').classList.toggle('show');
+function entry(k,modal=false){
+ let [cat,en,zh,like,use,place]=dict[k];
+ return (modal?'<h2 id="termTitle">'+k+' · '+zh+'</h2>':'<h3>'+term(k)+'　'+zh+'</h3>')+'<div class="english">'+en+'</div><p><b>打个比方　</b>'+like+'。</p><p><b>在这里　</b>'+use+'。</p><footer>对照　'+place+'</footer>'
+}
+function show(k){$('kind').textContent=cats[dict[k][0]];$('definition').innerHTML=entry(k,true);$('hits').hidden=true;$('drawer').showModal()}
+$('close').onclick=()=>$('drawer').close();
+$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').close()};
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-term]');if(el)show(el.dataset.term);
+ if(!e.target.closest('.search'))$('hits').hidden=true;
+ if(!e.target.closest('#menu'))document.querySelector('aside').classList.remove('show')
+});
+const fold=s=>s.toLowerCase().replace(/[\s_·‐–-]/g,'').replace(/μ/g,'µ').replace(/ₜ/g,'t');
+const aliases={Gaussian:'高斯窗 Gaussian Window',Hann:'Hanning',Pearson:'ρ rho',μ:'mu_LT mu_ST',π:'pi',γ:'gamma',σ:'sigma',λ:'lambda',抖动:'P10 P90',迁移:'transfer learning',CW:'Codeword',OpenGL:'Desktop OpenGL',短码:'subcodeword',视觉延迟:'Visual Latency',显示延迟:'Display Latency'};
+function find(q,category=-1){
+ let f=fold(q);
+ const rank=k=>k===q?-1:fold(k)===f?0:fold(k).startsWith(f)?1:fold(dict[k][1]+dict[k][2]).includes(f)?2:3;
+ return names.filter(k=>(category<0||dict[k][0]===category)&&fold(k+dict[k].slice(1).join(' ')+(aliases[k]||'')).includes(f)).sort((a,b)=>rank(a)-rank(b))
+}
+function quick(){let v=$('quick').value.trim(),hits=find(v);$('hits').hidden=!v;$('hits').innerHTML=hits.slice(0,7).map(k=>term(k,k+'　'+dict[k][2])).join('')||'没有匹配项，试试更短的关键词'}
+$('quick').oninput=$('quick').onfocus=quick;
+document.onkeydown=e=>{if(e.key==='Escape')$('hits').hidden=true;if(e.key==='/'&&!$('drawer').open&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('quick').focus()}if(e.key==='Enter'&&e.target===$('quick')&&!$('hits').hidden)$('hits').querySelector('button')?.click()};
+let category=-1,page=0;
+$('cats').innerHTML=['全部',...cats].map((v,i)=>'<button data-cat="'+(i-1)+'">'+v+'</button>').join('');
+function browse(j=0){
+ let r=find($('query').value,category);page=j;
+ all('#cats button').forEach(b=>b.classList.toggle('active',+b.dataset.cat===category));
+ $('entries').innerHTML=r.slice(j*8,j*8+8).map(k=>'<article class="entry">'+entry(k)+'</article>').join('')||'没有匹配项，清空筛选后再试。';
+ $('summary').textContent='找到 '+r.length+' 条　/　共 '+names.length+' 条';
+ $('pages').textContent=(j+1)+' / '+Math.max(1,Math.ceil(r.length/8));$('prev').disabled=!j;$('next').disabled=(j+1)*8>=r.length;progress()
+}
+$('query').oninput=()=>browse();$('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){category=+e.target.dataset.cat;browse()}};
+$('clear').onclick=()=>{category=-1;$('query').value='';browse()};
+for(let k of ['prev','next'])$(k).onclick=()=>{browse(page+(k==='next'?1:-1));$('query').scrollIntoView()};
+$('files').innerHTML=read('fileNames').map(k=>'<div>'+term(k)+'　'+dict[k][2]+'<small>'+dict[k][4]+'</small></div>').join('');
+$('funlist').innerHTML=names.slice(names.indexOf('frames_for'),names.indexOf('measures')+1).map(k=>term(k)).join('');
+const teal='#0F5C73',gold='#C57B1A',green='#2A7B5F';
+const txt=(x,y,t,size=14,c=teal)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'">'+t+'</text>';
+const rect=(x,y,w,h,c,r=7)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+$('cover').innerHTML=txt(53,27,'长码 · A',16)+txt(311,27,'6 × 200 ms',14)+seq(6,i=>{
+ let a=34+i*52,col=i===5?gold:teal;
+ return rect(a,43,49,80,'#ffffff',6)+txt(a+25,62,i===5?'1':'0',16,col)+'<polyline stroke="'+col+'" stroke-width="1.6" fill="none" points="'+seq(97,j=>(a+2+j*45/96)+','+(93-(i===5?-1:1)*21*Math.exp(-.5*((j-48)/40)**2)*Math.sin(Math.PI*j/6))+' ')+'"/>'
+})+seq(3,i=>rect(33+i*52,134+i*29,205,23,[teal,green,'#995c0f'][i])+txt(136+i*52,150+i*29,'短码 '+(i+1)+'　'+(i===2?'0001':'0000'),13,'white'));
+const nodes=[['码字','六段相位','CW','lab1'],['采集','九路脑电','EEG','lab3'],['滤波','35–45 Hz','FIR','filtering'],['整句','LTD','LTD','long'],['短语','STD','STD','short'],['合分','LSTD','LSTD','decision'],['选字','最高分','predict','decision']];
+function flow(){
+ let mobile=innerWidth<=720,box=$('flow');
+ box.setAttribute('viewBox',mobile?'0 0 330 317':'0 0 933 171');
+ let coords=mobile?[[5,5],[202,5],[104,81],[5,156],[202,156],[5,237],[202,237]]:[[4,54],[163,54],[322,54],[481,12],[481,96],[640,54],[799,54]];
+ let path=mobile?'M128 36H202 M263 67V74H165V81 M165 143V149H66V156 M165 149H263V156 M66 218V237 M263 218V227H66 M128 268H202':'M127 85H458 M458 85V43H481 M458 85V127H481 M604 43H622V127H604 M622 85H640 M763 85H799';
+ box.innerHTML='<path stroke="#75a2a8" stroke-width="2" fill="none" d="'+path+'"/>'+nodes.map(([label,sub,k,id],i)=>{let [x,y]=coords[i];return '<g tabindex="0" role="button" aria-label="'+label+'" data-go="'+id+'" data-key="'+k+'">'+rect(x,y,123,62,i===5?teal:i===6?'#f8edd9':'#eaf3f1',11)+txt(x+62,y+25,label,17,i===5?'white':teal)+txt(x+62,y+47,sub,14,i===5?'white':'#53656d')+'</g>'}).join('')+(mobile?txt(165,42,'→',22)+txt(165,274,'→',22):[145,304,781].map(x=>txt(x,91,'›',23)).join(''))
+}
+$('flow').onclick=e=>{let g=e.target.closest('[data-go]');if(g){$(g.dataset.go).scrollIntoView();show(g.dataset.key)}};
+for(let svg of ['flow','head'])$(svg).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+let keys=read('electrodes'),places=[[210,197],[83,243],[145,257],[210,264],[275,257],[337,243],[151,316],[210,327],[269,316]];
+$('head').innerHTML='<ellipse cx="210" cy="201" rx="187" ry="49" fill="#eff4f0" stroke="#84a7a4"/><path d="M182 46L210 12L238 46" fill="none" stroke="#719492" stroke-width="3"/><ellipse cx="210" cy="202" rx="166" ry="163" fill="#f4f8f6" stroke="#719492" stroke-width="3"/><path d="M210 39V365 M45 191Q210 217 375 191 M61 236Q210 295 359 236 M89 313Q210 340 331 313" fill="none" stroke="#b4cfca" stroke-dasharray="5 5"/>'+txt(210,85,'鼻尖朝上')+txt(98,151,'左')+txt(322,151,'右')+txt(210,386,'后脑')+places.map(([x,y],i)=>'<g role="button" tabindex="0" aria-label="'+keys[i]+'" data-el="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="24" fill="'+teal+'"/>'+txt(x,y+5,keys[i],15,'white')+'</g>').join('');
+function electrode(i){let key=keys[i];all('#head circle').forEach((el,n)=>el.setAttribute('fill',i===n?'#9a5907':teal));$('electrode').innerHTML=term(key)+'　'+dict[key][2]+'<small>'+dict[key][4]+'。<br>'+dict[key][5]+'</small>'}
+$('head').onclick=e=>{let g=e.target.closest('[data-el]');if(g)electrode(+g.dataset.el)};
+$('elecList').innerHTML=keys.map(k=>term(k)).join('');electrode(7);
+let selected=0,word='000001';
+const sub=w=>[0,1,2].map(i=>w.slice(i,i+4));
+const dist=(x,y)=>[...x].filter((a,i)=>a!==y[i]).length;
+const nearby=i=>rows.map((r,j)=>[j,(r[1]-rows[i][1])**2+(r[2]-rows[i][2])**2]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]).slice(0,5).map(a=>a[0]);
+const opts=rows.map((r,i)=>'<option value="'+i+'">'+r[3]+'　'+r[4]+'</option>').join('');
+$('symbol').innerHTML=$('longPick').innerHTML=opts;
+$('grid').innerHTML=rows.map((r,i)=>'<button data-i="'+i+'">'+r[3]+'<span>'+r[4]+'</span></button>').join('');
+$('bits').innerHTML=seq(6,i=>'<button aria-label="切换第'+(i+1)+'位" data-bit="'+i+'"></button>');
+function select(i){
+ selected=i;word=rows[i][4];$('symbol').value=$('longPick').value=i;
+ let near=nearby(i),one=rows.map((r,j)=>dist(r[4],word)===1?j:-1).filter(j=>j>=0);
+ all('#grid button').forEach((b,j)=>{b.className=(near.includes(j)?'near ':'')+(one.includes(j)?'close ':'')+(j===i?'active':'');b.setAttribute('aria-pressed',j===i)});
+ $('gridInfo').innerHTML='<b>'+rows[i][3]+'　'+word+'</b>　→　'+sub(word).join(' / ')+'<br><span class="amber">只差一位 · '+one.length+' 对　</span>'+one.map(j=>rows[j][3]+' '+rows[j][4]).join('，')+'<br><span class="green">空间五邻域　</span>'+near.map(j=>rows[j][3]).join('　');
+ wave();split()
+}
+$('symbol').onchange=$('longPick').onchange=e=>select(+e.target.value);
+$('grid').onclick=e=>{let b=e.target.closest('button');if(b)select(+b.dataset.i)};
+$('bits').onclick=e=>{if(e.target.tagName==='BUTTON'){let i=+e.target.dataset.bit;word=word.slice(0,i)+(1-word[i])+word.slice(i+1);wave()}};
+$('restore').onclick=()=>select(selected);$('example').onclick=()=>select(0);
+function graph(id){
+ let cv=$(id),w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;
+ let ctx=cv.getContext('2d');ctx.scale(d,d);ctx.font='12px Microsoft YaHei, sans-serif';ctx.textAlign='center';
+ function line(points,col,lw=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=lw;points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}
+ function text(x,y,t,c='#536971'){ctx.fillStyle=c;ctx.fillText(t,x,y)}
+ return {ctx,w,h,line,text}
+}
+function levels(r,bit,k,win){return win?frames[r][k][bit]:Math.round(127.5*(1+(1-2*bit)*Math.sin(2*Math.PI*40*k/r)))}
+function wave(){
+ let r=+$('rate').value,C=r/5,n=C*6,win=$('gauss').checked;
+ $('frame').max=n-1;let j=+$('frame').value;
+ all('#bits button').forEach((b,i)=>{b.textContent=word[i];b.className=word[i]==='1'?'active':''});
+ $('waveInfo').innerHTML='<b>'+(word===rows[selected][4]?rows[selected][3]:'手动')+'　'+word+'</b><small>每周期 '+r/40+' 帧　每段 '+C+' 帧　共 '+n+' 帧</small>';
+ let {ctx,w,h,line,text}=graph('wave'),x=i=>36+(w-58)*i/n,y=a=>h-34-a*(h-70)/255;
+ for(let i=0;i<6;i++){
+  ctx.fillStyle=i%2?'#f7f8f3':'#ecf4f4';ctx.fillRect(x(i*C),33,x(C)-x(0),h-64);
+  text(x((i+.5)*C),19,word[i]+' · '+(word[i]==='1'?'π':'0'),teal)
+ }
+ for(let i=0;i<=6;i++){let a=x(i*C);line([[a,31],[a,h-30]],'#bad0d0');text(a,h-10,i*200)}
+ for(let l of [0,128,255]){text(14,y(l)+4,l);line([[x(0),y(l)],[x(n),y(l)]],'#b7c8ca',.8,[4,5])}
+ let points=on=>Array.from({length:n},(_,i)=>[x(i),y(levels(r,word[Math.floor(i/C)],i%C,on))]);
+ let actual=points(win);line(points(!win),gold,1.1,[3,3]);line(actual,teal,1.2);
+ for(let [a,b] of actual){ctx.fillStyle=teal;ctx.beginPath();ctx.arc(a,b,Math.min(2.2,w/n*.65),0,7);ctx.fill()}
+ let [a,b]=actual[j];line([[a,29],[a,h-28]],gold,1.6);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(a,b,4,0,7);ctx.fill();
+ $('readframe').textContent='第 '+j+' 帧（从 0 起） · 亮度 '+levels(r,word[Math.floor(j/C)],j%C,win);
+ $('frameInfo').textContent='横轴为毫秒，纵轴为灰度 0 至 255。连线只为读图。'+(r===240?'240 Hz 为论文条件。':r===100?'100 Hz 仅实验性，两个周期才有整数帧。':'此刷新率属于工程扩展。')+(win?' 亮度点取自本地函数。':' 关窗为教学对照。')
+}
+$('rate').onchange=$('gauss').onchange=$('frame').oninput=wave;
+$('wave').onclick=e=>{$('frame').value=Math.round((e.offsetX-36)/($('wave').clientWidth-58)*(+$('frame').max+1));wave()};
+function delay(){
+ let lag=+$('lag').value,{w,h,line,text}=graph('delayPlot'),x=i=>24+(w-52)*i/50;
+ for(let i=0;i<=50;i+=12.5){line([[x(i),8],[x(i),130]],'#d6e0de');text(x(i),148,i+' ms')}
+ line([[x(0),68],[x(50),68]],'#c7d7d6');
+ [0,lag].forEach((l,i)=>line(Array.from({length:501},(_,j)=>[x(j/10),68-52*Math.sin(2*Math.PI*(j/10-l)/25)]),i?gold:teal,2.5,i?[6,4]:[]));
+ $('angle').textContent=lag+' ms　/　'+ +(lag*14.4).toFixed(1)+'°';$('cosine').textContent='理想正弦相关 ≈ '+Math.cos(2*Math.PI*lag/25).toFixed(3)
+}
+$('lag').oninput=delay;
+const counts=Array(16).fill(0);
+rows.forEach(r=>sub(r[4]).forEach(v=>counts[parseInt(v,2)]++));
+function split(){
+ let w=rows[selected][4],s=sub(w),n=+$('nt').value,lt=.2*n,f=Math.max(1,lt);
+ $('windows').innerHTML=seq(4,i=>'<div class="window">'+seq(6,j=>'<span class="'+(!i||j>=i-1&&j<i+3?'lit':'')+'">'+w[j]+'</span>')+'</div>');
+ $('split').innerHTML='<b>'+rows[selected][3]+'　'+w+'</b><br>'+s.map((v,i)=>'起点 '+i*200+'　→　'+v+'　→　桶 '+parseInt(v,2)).join('<br>');
+ $('rounds').textContent=n+' 轮';
+ $('bars').innerHTML=seq(16,i=>{let k=i.toString(2).padStart(4,'0');return '<div class="bar '+(s.includes(k)?'hot':'')+'">'+counts[i]*n+'<i style="height:'+counts[i]*n*3+'px"></i>'+k+'</div>'});
+ $('totals').textContent='原始长码 '+40*n+' 条　→　'+120*n+' 个短窗　÷　16 桶　=　平均每桶 '+7.5*n+' 个。长码每类 '+n+' 条。';
+ $('weight').textContent='默认长权 '+lt.toFixed(1)+'　短权 1　·　长码占 '+(100*lt/(lt+1)).toFixed(1)+'%';
+ $('ratio').style.width=lt/(lt+1)*100+'%';
+ $('norm').textContent='青色为长码，琥珀色为短码。本地默认权重同除以较大值，得到 '+(lt/f).toFixed(3)+' 和 '+(1/f).toFixed(3)+'。比例不变。';
+ let u=(lt*.8+.3)/f,v=(lt*.4+.6)/f;
+ $('worked').innerHTML='<b>试算两位候选 · 教学假设</b><br>甲的长分 0.8，短票 0.2、0.3、0.4，平均 0.3。乙的长分 0.4，短票 0.5、0.6、0.7，平均 0.6。<br>用上面的归一化权重相乘再相加，甲得 '+u.toFixed(3)+'，乙得 '+v.toFixed(3)+'。<b>此时'+(u>v?'甲':'乙')+'领先。</b> 试着在 3 轮与 4 轮之间切换。'
+}
+$('nt').oninput=split;
+function itr(){
+ let p=+$('acc').value/100,m=+$('targets').value,t=+$('period').value;
+ all('#presets button').forEach(b=>b.classList.toggle('active',+b.dataset.t===t));
+ if(!$('acc').value||!(p>=0&&p<=1&&Number.isSafeInteger(m)&&m>=2&&t>0&&Number.isFinite(60/t*Math.log2(m)))){
+ $('result').textContent='请检查输入';$('calc').textContent='准确率为 0 至 100，目标数为至少 2 的整数，周期须为有效正数。';return}
+ let a=Math.log2(m),b=p?p*Math.log2(p):0,c=p===1?0:(1-p)*Math.log2((1-p)/(m-1)),bits=p<=1/m?0:a+b+c;
+ $('result').textContent=(bits*60/t).toFixed(2)+' bits/min';
+ $('calc').textContent=p<=1/m?'准确率不高于随机水平 '+(100/m).toFixed(2)+'%，本地按零计。':'每次 '+a.toFixed(4)+' − '+Math.abs(b).toFixed(4)+' − '+Math.abs(c).toFixed(4)+' ≈ '+bits.toFixed(4)+' 比特，乘每分钟 '+(60/t).toFixed(2)+' 次。'
+}
+$('itrInputs').oninput=itr;$('presets').onclick=e=>{if(e.target.dataset.t){$('period').value=e.target.dataset.t;itr()}};
+const questions=[
+ ['40 个目标全都闪 40 Hz，系统靠什么把它们分出来？',['给每个字符单独微调不同频率','六个码元各自的 0 / π 相位排列顺序','让每个字符的刺激总时长各不相同'],1,'40 个目标的载波频率（40 Hz）、码元时长（200 ms）和总长（1.2 秒）全都相同，真正的身份证是六段正弦谁正谁反的排列顺序。',1],
+ ['在一轮训练里，字符 A（000001）会往 0000 这个短码桶送进几段窗口？',['一段','两段','三段'],1,'按起点 0、200、400 ms 依次切出连续 4 位，得到 0000、0000、0001，所以同一个 0000 桶在这条试次里会收到两段窗口。',3],
+ ['40 Hz 脑电的时间起点偏了 10 毫秒，相位会错开多少度？',['144°','14.4°','180°'],0,'40 Hz 每转一圈只花 25 毫秒，10 ÷ 25 × 360° = 144°，几乎快翻到反相了。偏 1 毫秒是 14.4°，偏到 12.5 毫秒正好反相 180°。',2],
+ ['六轮训练时，下面哪种选 LSTD 融合权重的做法才不会作弊或泄漏？',['直接拿测试集反复试，挑准确率最高的一对','先全切成 4 位短窗再打乱随机分折，交给 LSTM 去练','按完整 6 位长码在训练集内每类留一次，每折重跑增广与两路训练再验证'],2,'划分验证折必须以整条长码为单位，并在折内重新增广和切窗，否则重叠 600 点的短窗会漏进验证集；而且 LSTD 是长短两路线性和，和 LSTM 毫无关系。',3],
+ ['自由注视模式下，最高融合分 0.18、第二名 0.16，程序会怎么处理？',['立刻把第一名写进输入栏','直接拒识，不输出字符','按 18% 的准确率折算 ITR'],1,'虽然 0.18 过了 0.12 的底线，但只比第二名高出 0.02，没到 0.04 的领先门限，系统会保守拒识；而且自由模式没有标准答案，融合分也不是百分制准确率。',4]
+];
+function quiz(){
+ $('quiz').innerHTML=questions.map(([q,opts],i)=>'<fieldset><h4>0'+(i+1)+'　'+q+'</h4>'+opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'">　'+o+'</label>').join('')+'<p role="status"></p></fieldset>').join('');$('score').textContent='';$('submit').disabled=false
+}
+function grade(final){
+ let done=0,score=0;
+ all('fieldset').forEach((box,i)=>{
+ let choice=box.querySelector(':checked'),[q,opts,ans,why,ch]=questions[i],ok=choice&&+choice.value===ans;
+ if(choice)done++;if(ok)score++;
+ let p=box.querySelector('p');p.className=ok?'green':'amber';
+ p.innerHTML=choice?(ok?'答对了。':'再想想。正确选项为“'+opts[ans]+'”。')+why+' <a href="#c'+ch+'">重读第 '+ch+' 章</a>':'';
+ });
+ $('score').textContent=(final&&done===5?'得分 '+score+' / 5　'+(score===5?'全部答对':'可按解析回看'):'已答 '+done+' / 5，答对 '+score+' 题');
+ if(final&&done<5){$('score').textContent+='，请补齐未答题';all('fieldset').find(b=>!b.querySelector(':checked')).scrollIntoView()}
+ if(final&&done===5){all('#quiz input').forEach(e=>e.disabled=true);$('submit').disabled=true}
+}
+$('quiz').onchange=()=>grade(false);$('submit').onclick=()=>grade(true);$('again').onclick=()=>{quiz();$('c7').scrollIntoView()};
+flow();select(0);delay();itr();quiz();browse();progress();
+addEventListener('resize',()=>{flow();wave();delay();progress()});
+</script>
+</body></html>
